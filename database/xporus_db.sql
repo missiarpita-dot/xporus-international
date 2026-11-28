@@ -360,9 +360,7 @@ LOCK TABLES `team_members` WRITE;
 /*!40000 ALTER TABLE `team_members` DISABLE KEYS */;
 INSERT INTO `team_members` VALUES
 ('tm-1','Rohit Joshi','Co-Founder','Executive','Global Strategy & Business Consultancy','Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America and Europe.','https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80',1),
-('tm-2','Swati Yadav','Co-Founder','Executive','Supply Chain & Operations Excellence','Leads vendor onboarding, ethical compliance audits, and end-to-end production scheduling across 250+ partner factories.','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',2),
-('tm-3','Kshitij Vyas','Co-Founder','Executive','Product Development & Quality Assurance','Oversees custom prototyping, material engineering, and multi-stage quality control inspections across India.','https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80',3),
-('tm-4','Girija Shrivastava','Co-Founder','Executive','International Trade & Client Relations','Directs global buyer merchandising, export documentation, and seamless multimodal logistics coordination.','https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80',4);
+('tm-2','Swati Yadav','Co-Founder','Executive','Supply Chain & Operations Excellence','Leads vendor onboarding, ethical compliance audits, and end-to-end production scheduling across 250+ partner factories.','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',2);
 /*!40000 ALTER TABLE `team_members` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -410,4 +408,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-28 15:34:57
+-- Dump completed on 2026-11-28 21:51:40

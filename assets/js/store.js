@@ -693,35 +693,17 @@ const DEFAULT_CMS_DATA = {
       role: 'Co-Founder',
       badge: 'Executive',
       specialty: 'Global Strategy & Business Consultancy',
-      bio: 'Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America and Europe.',
-      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80'
+      bio: 'Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.',
+      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
     },
     {
       id: 'tm-2',
       name: 'Swati Yadav',
       role: 'Co-Founder',
       badge: 'Executive',
-      specialty: 'Supply Chain & Operations Excellence',
-      bio: 'Leads vendor onboarding, ethical compliance audits, and end-to-end production scheduling across 250+ partner factories.',
-      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80'
-    },
-    {
-      id: 'tm-3',
-      name: 'Kshitij Vyas',
-      role: 'Co-Founder',
-      badge: 'Executive',
-      specialty: 'Product Development & Quality Assurance',
-      bio: 'Oversees custom prototyping, material engineering, and multi-stage quality control inspections across India.',
-      image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80'
-    },
-    {
-      id: 'tm-4',
-      name: 'Girija Shrivastava',
-      role: 'Co-Founder',
-      badge: 'Executive',
-      specialty: 'International Trade & Client Relations',
-      bio: 'Directs global buyer merchandising, export documentation, and seamless multimodal logistics coordination.',
-      image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80'
+      specialty: 'Supply Chain, Quality & Operations Excellence',
+      bio: 'Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.',
+      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
     }
   ],
 
@@ -868,7 +850,11 @@ const XporusStore = {
           Array.isArray(parsed.products) && parsed.products.length > 0
             ? parsed.products
             : DEFAULT_CMS_DATA.products,
-        team: parsed.team || DEFAULT_CMS_DATA.team,
+        team:
+          Array.isArray(parsed.team) &&
+          !(parsed.team.length === 4 && parsed.team[2]?.id === 'tm-3' && parsed.team[3]?.id === 'tm-4')
+            ? parsed.team
+            : DEFAULT_CMS_DATA.team,
         testimonials: parsed.testimonials || DEFAULT_CMS_DATA.testimonials,
         inquiries: parsed.inquiries || DEFAULT_CMS_DATA.inquiries,
         subscribers: parsed.subscribers || DEFAULT_CMS_DATA.subscribers
