@@ -79,12 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
       caption: 'Hands-on verification of structural squareness and iron sliding-door clearance on the production floor.'
     },
     {
-      image: 'assets/images/work/work-01-sofa-warehouse.jpg',
-      badge: 'Upholstery • Finishing Warehouse',
-      title: 'Leather Chesterfield Upholstery Showcase',
-      caption: 'Final comfort, tuft-depth, and leather grain inspection inside our furniture finishing warehouse.'
-    },
-    {
       image: 'assets/images/work/work-10-factory-batch-inspection.jpg',
       badge: 'Scale • 50+ Factories',
       title: 'High-Volume Dining Collection QA Run',

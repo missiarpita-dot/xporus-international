@@ -99,7 +99,7 @@ const DEFAULT_CMS_DATA = {
       title: 'FURNITURE',
       group: 'furniture',
       featured: true,
-      image: 'assets/images/work/work-01-sofa-warehouse.jpg',
+      image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
       subcategories: ['Bedroom Furniture', 'Living Room Sets', 'Dining Room Tables & Chairs', 'Accent & Coffee Tables', 'Solid Wood & Cane Collections']
     },
     {
@@ -703,7 +703,7 @@ const DEFAULT_CMS_DATA = {
       badge: 'Executive',
       specialty: 'Supply Chain, Quality & Operations Excellence',
       bio: 'Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.',
-      image: 'assets/images/work/work-02-order-file-founder.jpg'
+      image: 'assets/images/work/work-01-sofa-warehouse.jpg'
     }
   ],
 
@@ -849,7 +849,7 @@ const XporusStore = {
         return srv;
       });
       const migratedCategories = (parsed.categories || DEFAULT_CMS_DATA.categories).map((cat) => {
-        if (cat.id === 'cat-1' && cat.image && cat.image.includes('images.unsplash.com')) {
+        if (cat.id === 'cat-1' && cat.image && cat.image.includes('work-01-sofa-warehouse')) {
           return { ...cat, image: DEFAULT_CMS_DATA.categories[0].image };
         }
         return cat;
@@ -871,7 +871,7 @@ const XporusStore = {
           ? parsed.team
           : DEFAULT_CMS_DATA.team;
       const migratedTeam = rawTeam.map((tm) => {
-        if (tm.id === 'tm-2' && tm.image && tm.image.includes('images.unsplash.com')) {
+        if (tm.id === 'tm-2' && tm.image && (tm.image.includes('images.unsplash.com') || tm.image.includes('work-02-order-file-founder'))) {
           return { ...tm, image: DEFAULT_CMS_DATA.team[1].image };
         }
         return tm;
