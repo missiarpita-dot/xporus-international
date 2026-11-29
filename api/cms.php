@@ -141,7 +141,9 @@ function fetch_all_cms_data(PDO $pdo): array {
         ];
     }
 
-    // 4. Categories
+    // 4. Categories (Auto-clean removed categories if present in legacy DB)
+    $pdo->exec("DELETE FROM `categories` WHERE `id` IN ('cat-6', 'cat-10', 'cat-11') OR UPPER(`title`) IN ('BATH COLLECTION', 'SEASONAL & CHRISTMAS', 'KIDS & NURSERY')");
+    $pdo->exec("UPDATE `categories` SET `image` = 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80' WHERE `id` = 'cat-1' AND `image` LIKE '%work-01-sofa-warehouse%'");
     $categories = [];
     $stmt = $pdo->query("SELECT * FROM `categories` ORDER BY `sort_order` ASC");
     foreach ($stmt->fetchAll() as $row) {
@@ -155,7 +157,8 @@ function fetch_all_cms_data(PDO $pdo): array {
         ];
     }
 
-    // 5. Individual Products
+    // 5. Individual Products (Auto-clean removed product categories if present in legacy DB)
+    $pdo->exec("DELETE FROM `products` WHERE `category_key` IN ('bath', 'seasonal', 'kids')");
     $products = [];
     $stmt = $pdo->query("SELECT * FROM `products` ORDER BY `sort_order` ASC");
     foreach ($stmt->fetchAll() as $row) {
@@ -174,7 +177,8 @@ function fetch_all_cms_data(PDO $pdo): array {
         ];
     }
 
-    // 6. Team
+    // 6. Team (Auto-sync Swati Yadav image if legacy DB had previous photo)
+    $pdo->exec("UPDATE `team_members` SET `image` = 'assets/images/work/work-01-sofa-warehouse.jpg' WHERE `id` = 'tm-2' AND (`image` LIKE '%images.unsplash.com%' OR `image` LIKE '%work-02-order-file-founder%')");
     $team = [];
     $stmt = $pdo->query("SELECT * FROM `team_members` ORDER BY `sort_order` ASC");
     foreach ($stmt->fetchAll() as $row) {
