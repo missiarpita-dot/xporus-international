@@ -817,7 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (countEl) {
       countEl.textContent =
         filtered.length === allProducts.length
-          ? `Showing all ${allProducts.length} export products across 12 categories (3 products per category)`
+          ? `Showing all ${allProducts.length} export products across 9 categories (3 products per category)`
           : `Showing ${filtered.length} of ${allProducts.length} export products`;
     }
 
@@ -859,13 +859,10 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'textiles', num: '03', label: 'Home Textiles', desc: 'Organic percale bedding, waffle throws, and hand-block printed table linens.' },
       { key: 'kitchen', num: '04', label: 'Kitchen & Dining', desc: 'Marble & acacia charcuterie boards, PVD forged flatware, and reactive glaze stoneware.' },
       { key: 'decor', num: '05', label: 'Home Décor & Accessories', desc: 'Architectural brass mirrors, recycled glass hurricanes, and artisanal ceramic vessels.' },
-      { key: 'bath', num: '06', label: 'Bath Collection', desc: 'Solid marble vanity sets, 650 GSM zero-twist bath sheets, and woven seagrass hampers.' },
-      { key: 'fashion', num: '07', label: 'Bags & Accessories', desc: 'Full-grain vegetable-tanned leather travel bags, heavyweight canvas totes, and raffia resort bags.' },
-      { key: 'outdoor', num: '08', label: 'Outdoor Living', desc: 'All-weather plantation teak lounge sets, galvanized metal planters, and outdoor lanterns.' },
-      { key: 'rugs', num: '09', label: 'Cushions & Rugs', desc: 'Hand-tufted New Zealand wool area rugs, crewel embroidered cushions, and braided poufs.' },
-      { key: 'seasonal', num: '10', label: 'Seasonal & Christmas', desc: 'Zardozi beaded ornaments, carved mango wood candle holders, and mercury glass holiday candles.' },
-      { key: 'kids', num: '11', label: 'Kids & Nursery', desc: 'Rattan & solid wood nursery cribs, organic muslin playmats, and braided cotton toy storage.' },
-      { key: 'hardware', num: '12', label: 'Home Improvement & DIY', desc: 'Knurled solid brass cabinet hardware, Jaipur blue pottery knobs, and cast-iron shelf kits.' }
+      { key: 'fashion', num: '06', label: 'Bags & Accessories', desc: 'Full-grain vegetable-tanned leather travel bags, heavyweight canvas totes, and raffia resort bags.' },
+      { key: 'outdoor', num: '07', label: 'Outdoor Living', desc: 'All-weather plantation teak lounge sets, galvanized metal planters, and outdoor lanterns.' },
+      { key: 'rugs', num: '08', label: 'Cushions & Rugs', desc: 'Hand-tufted New Zealand wool area rugs, crewel embroidered cushions, and braided poufs.' },
+      { key: 'hardware', num: '09', label: 'Home Improvement & DIY', desc: 'Knurled solid brass cabinet hardware, Jaipur blue pottery knobs, and cast-iron shelf kits.' }
     ];
 
     // Also include any custom categoryKey added via Admin Panel

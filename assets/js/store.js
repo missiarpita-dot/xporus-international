@@ -135,14 +135,6 @@ const DEFAULT_CMS_DATA = {
       subcategories: ['Wall Décor & Mirrors', 'Table Top Décor', 'Candle Holders & Lanterns', 'Decorative Baskets & Storage', 'Handcrafted Vases']
     },
     {
-      id: 'cat-6',
-      title: 'BATH COLLECTION',
-      group: 'textiles',
-      featured: true,
-      image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
-      subcategories: ['Luxury Bath Linen & Towels', 'Bath Décor & Utility', 'Marble & Stone Dispensers', 'Vanity Storage & Organizers']
-    },
-    {
       id: 'cat-7',
       title: 'BAGS & ACCESSORIES',
       group: 'fashion',
@@ -165,22 +157,6 @@ const DEFAULT_CMS_DATA = {
       featured: false,
       image: 'https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?auto=format&fit=crop&w=800&q=80',
       subcategories: ['Embroidered Accent Cushions', 'Hand-Tufted Wool Rugs', 'Jute & Kilim Dhurries', 'Outdoor Poufs']
-    },
-    {
-      id: 'cat-10',
-      title: 'SEASONAL & CHRISTMAS',
-      group: 'decor',
-      featured: false,
-      image: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
-      subcategories: ['Christmas Ornaments & Décor', 'Easter & Autumn Collections', 'Scented Candles & Fragrances', 'Party & Festive Supplies']
-    },
-    {
-      id: 'cat-11',
-      title: 'KIDS & NURSERY',
-      group: 'furniture',
-      featured: false,
-      image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80',
-      subcategories: ['Kids Room Décor', 'Organic Soft Furnishings', 'Nursery Furniture', 'Handcrafted Soft Toys & Lighting']
     },
     {
       id: 'cat-12',
@@ -398,48 +374,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Mediterranean-inspired twin-handle sculptural vessel with aged limestone texture finish, designed for dried botanicals and statement shelf styling.'
     },
 
-    // 06. BATH COLLECTION (3 Sample Products)
-    {
-      id: 'prd-16',
-      sku: 'XP-BTH-601',
-      title: 'Green Marble & Brass 4-Piece Bath Vanity Set',
-      category: 'Bath Collection',
-      categoryKey: 'bath',
-      material: 'Natural Rainforest Green Marble & Brass Pump',
-      dimensions: 'Lotion Dispenser, Tumbler, Soap Dish & Tray',
-      moq: '100 Sets',
-      origin: 'Agra Cluster',
-      image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Hand-carved and honed solid marble bathroom accessories available in White Makrana, Green Marble, Black Marquina, and Beige Travertine.'
-    },
-    {
-      id: 'prd-17',
-      sku: 'XP-BTH-602',
-      title: '650 GSM Zero-Twist Combed Cotton Bath Towel Set',
-      category: 'Bath Collection',
-      categoryKey: 'bath',
-      material: '100% Ring-Spun Combed Cotton (650 GSM)',
-      dimensions: '2 Bath Sheets, 2 Hand Towels, 2 Washcloths',
-      moq: '150 Sets',
-      origin: 'Karur / Solapur',
-      image: 'https://images.unsplash.com/photo-1616627561950-9f746e330187?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Hotel-grade ultra-absorbent zero-twist plush terry towel collection with double-stitched hemmed borders and custom woven jacquard labels.'
-    },
-    {
-      id: 'prd-18',
-      sku: 'XP-BTH-603',
-      title: 'Handwoven Seagrass & Cotton Rope Laundry Hamper',
-      category: 'Bath Collection',
-      categoryKey: 'bath',
-      material: 'Natural Woven Seagrass & Removable Cotton Liner',
-      dimensions: 'Dia 42 cm x H 56 cm | Collapsible / Nested Set',
-      moq: '80 Pcs',
-      origin: 'Noida / Kolkata',
-      image: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Sturdy wire-reinforced natural seagrass bath storage hamper with fitted lid, leather carry handles, and washable pre-shrunk cotton liner bag.'
-    },
-
-    // 07. BAGS & ACCESSORIES (3 Sample Products)
+    // 06. BAGS & ACCESSORIES (3 Sample Products)
     {
       id: 'prd-19',
       sku: 'XP-BAG-701',
@@ -562,89 +497,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Dense hand-braided floor pouf ottoman filled with high-recovery compressed EPS beads and double-stitched bottom zipper liner.'
     },
 
-    // 10. SEASONAL & CHRISTMAS (3 Sample Products)
-    {
-      id: 'prd-28',
-      sku: 'XP-SEA-1001',
-      title: 'Handcrafted Beaded & Velvet Christmas Ornaments (Set of 12)',
-      category: 'Seasonal & Christmas',
-      categoryKey: 'seasonal',
-      material: 'Cotton Velvet, Zari Bullion & Recycled Glass Beads',
-      dimensions: 'Dia 8 cm Baubles & Assorted Festive Shapes',
-      moq: '100 Gift Boxes',
-      origin: 'Moradabad / Noida',
-      image: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Heirloom zardozi hand-embroidered holiday tree ornaments packaged in compartmentalized fabric-lined retail gift boxes.'
-    },
-    {
-      id: 'prd-29',
-      sku: 'XP-SEA-1002',
-      title: 'Carved Mango Wood & Brass Holiday Candle Holders',
-      category: 'Seasonal & Christmas',
-      categoryKey: 'seasonal',
-      material: 'Turned Mango Wood & Spun Antique Brass Cups',
-      dimensions: 'Set of 3 Pillar & Taper Holders (H 20, 26, 32 cm)',
-      moq: '80 Sets',
-      origin: 'Jodhpur / Moradabad',
-      image: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Warm rustic-luxe festive centerpiece candle holders combining lathe-turned solid wood silhouettes with drip-catching brass bobeches.'
-    },
-    {
-      id: 'prd-30',
-      sku: 'XP-SEA-1003',
-      title: 'Mercury Glass & Soy Wax Scented Holiday Jar Candles',
-      category: 'Seasonal & Christmas',
-      categoryKey: 'seasonal',
-      material: 'Silvered Mercury Glass, 100% Soy Wax & Essential Oils',
-      dimensions: '300g Twin-Wick Vessel | 55 Hours Burn Time',
-      moq: '200 Pcs',
-      origin: 'Firozabad / Noida',
-      image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Poured in mouth-blown antiqued mercury glass vessels with winter cedar, spiced cinnamon, and sandalwood IFRA-compliant fragrance blends.'
-    },
-
-    // 11. KIDS & NURSERY (3 Sample Products)
-    {
-      id: 'prd-31',
-      sku: 'XP-KID-1101',
-      title: 'Handwoven Rattan Cane & Solid Wood Nursery Crib',
-      category: 'Kids & Nursery',
-      categoryKey: 'kids',
-      material: 'Solid Beech / Mango Wood & Natural Rattan Webbing',
-      dimensions: '140 x 70 x 92 cm | 3-Height Adjustable Base',
-      moq: '20 Pcs',
-      origin: 'Jodhpur Cluster',
-      image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Convertible baby crib finished with EN71-3 child-safe non-toxic water-based coating and rounded ergonomic safety spindles.'
-    },
-    {
-      id: 'prd-32',
-      sku: 'XP-KID-1102',
-      title: 'Organic Muslin Quilted Playmat & Nursery Bedding Set',
-      category: 'Kids & Nursery',
-      categoryKey: 'kids',
-      material: '100% Organic Double-Gauze Cotton Muslin',
-      dimensions: 'Playmat Dia 120 cm + Fitted Crib Sheet + Quilt',
-      moq: '100 Sets',
-      origin: 'Karur / Jaipur',
-      image: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Hypoallergenic, ultra-breathable quilted nursery bedding and padded floor playmat featuring hand-stitched kantha quilting and botanical prints.'
-    },
-    {
-      id: 'prd-33',
-      sku: 'XP-KID-1103',
-      title: 'Braided Cotton Cord Animal Storage Basket Set',
-      category: 'Kids & Nursery',
-      categoryKey: 'kids',
-      material: '100% Soft Braided Recycled Cotton Rope',
-      dimensions: 'Set of 2 (Large Toy Bin H 45 cm + Small Organizer)',
-      moq: '100 Sets',
-      origin: 'Panipat / Noida',
-      image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Soft, pinch-free coiled cotton rope nursery toy baskets with embroidered animal faces and sturdy integrated side handles.'
-    },
-
-    // 12. HOME IMPROVEMENT & DIY (3 Sample Products)
+    // 09. HOME IMPROVEMENT & DIY (3 Sample Products)
     {
       id: 'prd-34',
       sku: 'XP-DIY-1201',
@@ -848,23 +701,30 @@ const XporusStore = {
         }
         return srv;
       });
-      const migratedCategories = (parsed.categories || DEFAULT_CMS_DATA.categories).map((cat) => {
-        if (cat.id === 'cat-1' && cat.image && cat.image.includes('work-01-sofa-warehouse')) {
-          return { ...cat, image: DEFAULT_CMS_DATA.categories[0].image };
-        }
-        return cat;
-      });
+      const removedCatIds = ['cat-6', 'cat-10', 'cat-11'];
+      const removedCatTitles = ['BATH COLLECTION', 'SEASONAL & CHRISTMAS', 'KIDS & NURSERY'];
+      const migratedCategories = (parsed.categories || DEFAULT_CMS_DATA.categories)
+        .filter((cat) => !removedCatIds.includes(cat.id) && !removedCatTitles.includes((cat.title || '').toUpperCase()))
+        .map((cat) => {
+          if (cat.id === 'cat-1' && cat.image && cat.image.includes('work-01-sofa-warehouse')) {
+            return { ...cat, image: DEFAULT_CMS_DATA.categories[0].image };
+          }
+          return cat;
+        });
+      const removedProdKeys = ['bath', 'seasonal', 'kids'];
       const migratedProducts = (
         Array.isArray(parsed.products) && parsed.products.length > 0
           ? parsed.products
           : DEFAULT_CMS_DATA.products
-      ).map((prd) => {
-        if (['prd-1', 'prd-2', 'prd-3'].includes(prd.id) && prd.image && prd.image.includes('images.unsplash.com')) {
-          const defPrd = DEFAULT_CMS_DATA.products.find((d) => d.id === prd.id);
-          return defPrd ? { ...prd, title: defPrd.title, material: defPrd.material, dimensions: defPrd.dimensions, image: defPrd.image, shortDesc: defPrd.shortDesc } : prd;
-        }
-        return prd;
-      });
+      )
+        .filter((prd) => !removedProdKeys.includes(prd.categoryKey))
+        .map((prd) => {
+          if (['prd-1', 'prd-2', 'prd-3'].includes(prd.id) && prd.image && prd.image.includes('images.unsplash.com')) {
+            const defPrd = DEFAULT_CMS_DATA.products.find((d) => d.id === prd.id);
+            return defPrd ? { ...prd, title: defPrd.title, material: defPrd.material, dimensions: defPrd.dimensions, image: defPrd.image, shortDesc: defPrd.shortDesc } : prd;
+          }
+          return prd;
+        });
       const rawTeam =
         Array.isArray(parsed.team) &&
         !(parsed.team.length === 4 && parsed.team[2]?.id === 'tm-3' && parsed.team[3]?.id === 'tm-4')
