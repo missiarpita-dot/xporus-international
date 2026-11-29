@@ -1124,14 +1124,14 @@ document.addEventListener('DOMContentLoaded', () => {
         (member) => `
       <div class="team-card bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
         <div>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-5 mb-5 border-b border-slate-100">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-6 pb-6 mb-5 border-b border-slate-100">
             <img
               src="${escapeHtml(member.image)}"
               alt="${escapeHtml(member.name)} — ${escapeHtml(member.role)} at Xporus International"
-              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border-2 border-blue-100 shadow-xs shrink-0"
+              class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover object-top border-2 border-blue-100 shadow-sm shrink-0"
               loading="lazy"
-              width="112"
-              height="112"
+              width="176"
+              height="176"
             />
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
