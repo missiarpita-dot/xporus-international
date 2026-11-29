@@ -483,6 +483,11 @@ document.addEventListener('DOMContentLoaded', () => {
       filtered = filtered.filter((c) => c.group === currentCategoryFilter);
     }
 
+    const maxItems = Number(grid.getAttribute('data-max-items')) || 0;
+    if (maxItems > 0 && currentCategorySearch.trim() === '') {
+      filtered = filtered.slice(0, maxItems);
+    }
+
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="col-span-full py-12 text-center bg-slate-50 rounded-2xl border border-slate-200/80">

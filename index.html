@@ -349,9 +349,20 @@
           </p>
         </div>
 
-        <!-- Medoc Sourcing Style 3D Flip-Box Grid -->
-        <div id="categories-grid" data-default-filter="all" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Medoc Sourcing Style 3D Flip-Box Grid (Strictly 2 Rows = 8 Categories on Homepage) -->
+        <div id="categories-grid" data-default-filter="all" data-max-items="8" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Dynamically populated by main.js -->
+        </div>
+
+        <!-- View All Products Button Redirecting to Products Page -->
+        <div class="mt-10 text-center">
+          <a
+            href="products.html"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5"
+          >
+            <span>Explore All Products</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </div>
       </div>
     </section>
@@ -774,7 +785,7 @@
   </div>
 
   <!-- Shared CMS Data Store & Frontend Controller -->
-  <script src="assets/js/store.js?v=20261129g"></script>
-  <script src="assets/js/main.js?v=20261129g"></script>
+  <script src="assets/js/store.js?v=20261129h"></script>
+  <script src="assets/js/main.js?v=20261129h"></script>
 </body>
 </html>
