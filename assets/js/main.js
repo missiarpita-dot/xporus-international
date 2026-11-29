@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderServicesPageList();
     renderFooterServicesLinks();
     renderProductCategories();
+    renderOurWorkCarousel();
     renderAllProductsCatalog();
     renderLeadershipTeam();
     renderTestimonialsCarousel();
@@ -254,12 +255,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) return;
 
     const defaultServiceImages = [
-      'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1000&q=85',
-      'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85',
-      'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=85',
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85',
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=85',
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85'
+      'assets/images/work/work-14-resin-table-sampling.jpg',
+      'assets/images/work/work-13-raw-wood-stage-check.jpg',
+      'assets/images/work/work-05-european-buyer-visit.jpg',
+      'assets/images/work/work-03-ihgf-delhi-fair.jpg',
+      'assets/images/work/work-09-parquet-table-measurement.jpg',
+      'assets/images/work/work-12-container-loading-supervision.jpg'
     ];
 
     const services = cmsData.services || [];
@@ -554,6 +555,185 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* ==========================================================================
+     4A-2. Render "Our Work & Quality Testing in Action" Image Carousel (Homepage)
+     ========================================================================== */
+  let currentWorkSlide = 0;
+  let workCarouselTimer = null;
+
+  const OUR_WORK_GALLERY = [
+    {
+      image: 'assets/images/work/work-09-parquet-table-measurement.jpg',
+      badge: 'Stage 02 • Inline QA Check',
+      title: 'Parquet Tabletop Dimensional Audit',
+      caption: 'On-ground precision measurement against approved buyer ORDER FILE tolerances on the Jodhpur factory floor.'
+    },
+    {
+      image: 'assets/images/work/work-07-carton-packaging-audit.jpg',
+      badge: 'Stage 03 • Pre-Shipment QA',
+      title: 'Master Carton & Transit Packaging Test',
+      caption: 'Verifying export carton dimensions, corrugated ply strength, and barcode labeling before container stuffing.'
+    },
+    {
+      image: 'assets/images/work/work-12-container-loading-supervision.jpg',
+      badge: 'Logistics • Door-to-Door',
+      title: '40ft Container Loading Supervision',
+      caption: 'On-site supervision inside 40HQ containers ensuring moisture-free floor-to-ceiling carton stacking.'
+    },
+    {
+      image: 'assets/images/work/work-05-european-buyer-visit.jpg',
+      badge: 'Clientele • Factory Tour',
+      title: 'European Buyer On-Site Sample Sign-Off',
+      caption: 'Hosting international retail buyers at our manufacturing clusters for final collection approval.'
+    },
+    {
+      image: 'assets/images/work/work-08-dining-table-team-qa.jpg',
+      badge: 'Team QA • Batch Inspection',
+      title: '4-Member Technical QA Team Inspection',
+      caption: 'Simultaneous surface, joinery, and diameter verification across batch production runs.'
+    },
+    {
+      image: 'assets/images/work/work-13-raw-wood-stage-check.jpg',
+      badge: 'Stage 01 • Pre-Production',
+      title: 'White-Wood & Raw Timber Verification',
+      caption: 'Inspecting kiln-dried raw wood construction and joinery accuracy prior to staining and lacquering.'
+    },
+    {
+      image: 'assets/images/work/work-04-sideboard-warehouse.jpg',
+      badge: 'Merchandising • Production',
+      title: 'Solid Wood & Iron Sideboard Line Audit',
+      caption: 'Checking sliding hardware alignment, matte lacquer finish consistency, and internal shelving.'
+    },
+    {
+      image: 'assets/images/work/work-14-resin-table-sampling.jpg',
+      badge: 'Consultancy • Sampling',
+      title: 'Custom Resin & Wood Prototype Testing',
+      caption: 'Recording custom sample dimensions and material specifications during new product development.'
+    },
+    {
+      image: 'assets/images/work/work-06-cabinet-tape-check.jpg',
+      badge: 'Inline QA • Hardware Check',
+      title: 'Cabinet Frame & Iron Track Inspection',
+      caption: 'Hands-on verification of structural squareness and iron sliding-door clearance on the production floor.'
+    },
+    {
+      image: 'assets/images/work/work-01-sofa-warehouse.jpg',
+      badge: 'Upholstery • Finishing Warehouse',
+      title: 'Leather Chesterfield Upholstery Showcase',
+      caption: 'Final comfort, tuft-depth, and leather grain inspection inside our furniture finishing warehouse.'
+    },
+    {
+      image: 'assets/images/work/work-10-factory-batch-inspection.jpg',
+      badge: 'Scale • 50+ Factories',
+      title: 'High-Volume Dining Collection QA Run',
+      caption: 'Managing multi-container production batches with dedicated on-ground quality engineers.'
+    },
+    {
+      image: 'assets/images/work/work-03-ihgf-delhi-fair.jpg',
+      badge: 'Global Trade • EPCH Fair',
+      title: 'IHGF Delhi Export Fair Representation',
+      caption: 'Showcasing seasonal Indian handcrafted furniture, lighting, and home décor trends to global buyers.'
+    }
+  ];
+
+  function renderOurWorkCarousel() {
+    const grid = document.getElementById('work-carousel-grid');
+    const dotsWrap = document.getElementById('work-carousel-dots');
+    const counterEl = document.getElementById('work-slide-counter');
+    if (!grid || !dotsWrap) return;
+
+    const perSlide = 3;
+    const slides = [];
+    for (let i = 0; i < OUR_WORK_GALLERY.length; i += perSlide) {
+      slides.push(OUR_WORK_GALLERY.slice(i, i + perSlide));
+    }
+
+    if (currentWorkSlide >= slides.length) currentWorkSlide = 0;
+    const activeItems = slides[currentWorkSlide] || slides[0];
+
+    if (counterEl) {
+      counterEl.textContent = `Slide ${currentWorkSlide + 1} / ${slides.length}`;
+    }
+
+    grid.innerHTML = activeItems
+      .map(
+        (item) => `
+      <div class="bg-[#0F1B38] rounded-2xl border border-[#2B3F6C] overflow-hidden shadow-lg hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group">
+        <div>
+          <div class="relative h-64 sm:h-72 overflow-hidden bg-slate-900">
+            <img
+              src="${escapeHtml(item.image)}"
+              alt="${escapeHtml(item.title)} — Xporus International Quality Inspection"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#091128] via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-md">
+              ${escapeHtml(item.badge)}
+            </span>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-lg sm:text-xl font-semibold text-white font-heading mb-2" style="color: #FFFFFF !important;">
+              ${escapeHtml(item.title)}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              ${escapeHtml(item.caption)}
+            </p>
+          </div>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    dotsWrap.innerHTML = slides
+      .map(
+        (_, idx) => `
+      <button
+        type="button"
+        data-work-slide="${idx}"
+        aria-label="Go to Our Work slide ${idx + 1}"
+        class="work-dot h-2.5 rounded-full transition-all ${
+          idx === currentWorkSlide ? 'w-8 bg-blue-500' : 'w-2.5 bg-slate-600 hover:bg-slate-400'
+        }"
+      ></button>
+    `
+      )
+      .join('');
+
+    dotsWrap.querySelectorAll('.work-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        currentWorkSlide = Number(dot.getAttribute('data-work-slide'));
+        renderOurWorkCarousel();
+      });
+    });
+
+    const prevBtn = document.getElementById('work-prev-btn');
+    const nextBtn = document.getElementById('work-next-btn');
+    if (prevBtn) {
+      prevBtn.onclick = () => {
+        currentWorkSlide = (currentWorkSlide - 1 + slides.length) % slides.length;
+        renderOurWorkCarousel();
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        currentWorkSlide = (currentWorkSlide + 1) % slides.length;
+        renderOurWorkCarousel();
+      };
+    }
+
+    if (!workCarouselTimer) {
+      workCarouselTimer = setInterval(() => {
+        const sec = document.getElementById('our-work');
+        if (sec && sec.matches(':hover')) return;
+        currentWorkSlide = (currentWorkSlide + 1) % slides.length;
+        renderOurWorkCarousel();
+      }, 4500);
+    }
   }
 
   function initCategorySearchAndFilters() {
@@ -904,7 +1084,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     5. Render 2 Co-Founders Executive Leadership Team (Design 1: Executive Profile Card)
+     4A-2. Render "Our Work & Quality Testing in Action" Image Carousel (Homepage)
+     ========================================================================== */
+
+
+  /* ==========================================================================
+     5. Render 2 Co-Founders Executive Leadership Team (Design 1: Full-Scale Typography)
      ========================================================================== */
   function renderLeadershipTeam() {
     const container = document.getElementById('team-grid');
@@ -913,35 +1098,35 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = (cmsData.team || [])
       .map(
         (member) => `
-      <div class="team-card bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between group">
+      <div class="team-card bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
         <div>
-          <div class="flex items-center gap-4 pb-4 mb-4 border-b border-slate-100">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-5 mb-5 border-b border-slate-100">
             <img
               src="${escapeHtml(member.image)}"
               alt="${escapeHtml(member.name)} — ${escapeHtml(member.role)} at Xporus International"
-              class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-blue-100 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-500"
+              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border-2 border-blue-100 shadow-xs shrink-0"
               loading="lazy"
-              width="96"
-              height="96"
+              width="112"
+              height="112"
             />
             <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 border border-blue-100">
                   ${escapeHtml(member.role)}
                 </span>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-600 text-white shrink-0">
+                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-blue-600 text-white shrink-0">
                   ${escapeHtml(member.badge || 'Executive')}
                 </span>
               </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading group-hover:text-blue-600 transition-colors">
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading group-hover:text-blue-600 transition-colors">
                 ${escapeHtml(member.name)}
               </h3>
-              <p class="text-xs sm:text-sm font-semibold text-blue-600 mt-0.5">
+              <p class="text-sm sm:text-base font-semibold text-blue-600 mt-1">
                 ${escapeHtml(member.specialty || '')}
               </p>
             </div>
           </div>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
             ${escapeHtml(member.bio || '')}
           </p>
         </div>
@@ -1173,6 +1358,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) window.lucide.createIcons();
   }
 
+  /* ==========================================================================
+     4A-2. Render "Our Work & Quality Testing in Action" Image Carousel (Homepage)
+     ========================================================================== */
+
+
   function generateCaptchaCode() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
@@ -1237,6 +1427,11 @@ document.addEventListener('DOMContentLoaded', () => {
     refreshCode();
     if (window.lucide) window.lucide.createIcons();
   }
+
+  /* ==========================================================================
+     4A-2. Render "Our Work & Quality Testing in Action" Image Carousel (Homepage)
+     ========================================================================== */
+
 
   function validateFormCaptcha(formEl) {
     const expected = (formEl.getAttribute('data-captcha-answer') || '').trim().toUpperCase();

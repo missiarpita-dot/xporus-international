@@ -37,7 +37,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Strategic business advice, product development, and growth planning.',
       fullDesc: 'We provide strategic business advice, sourcing roadmaps, and supplier portfolio optimization across 50+ factories in India. Through our dedicated Design & Development team, we also provide complete end-to-end support to move your chosen product concepts from initial design sketches and material sampling into full container-scale production.',
       icon: 'briefcase',
-      image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1000&q=85',
+      image: 'assets/images/work/work-14-resin-table-sampling.jpg',
       caseStudy: 'Guided a US-based multi-store home retailer in restructuring their Indian vendor portfolio, achieving a 22% cost reduction within two quarters.',
       deliverables: ['Strategic Sourcing Roadmap', 'Design & Full Development', 'Supplier Portfolio Optimization', 'Cost-Benefit Restructuring']
     },
@@ -47,7 +47,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Financial forecasting, risk management, and operational efficiency.',
       fullDesc: 'Our advisory practice delivers financial forecasting, risk management, and operational efficiency for international buyers. Under Compliance Audits, we promote global standards for social accountability and environmental practices in India—working alongside the Government of India and its member bodies to help exporters achieve certification in Global Best Practices (GBP).',
       icon: 'trending-up',
-      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85',
+      image: 'assets/images/work/work-13-raw-wood-stage-check.jpg',
       caseStudy: 'Negotiated favorable multi-year pricing agreements and hedging structures for a European distributor, protecting margins against raw material fluctuations.',
       deliverables: ['Global Best Practices (GBP)', 'Social & Environmental Audits', 'Financial & Margin Forecasting', 'Supply Chain Risk Mitigation']
     },
@@ -57,7 +57,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Global trade solutions, customs clearance, and supply chain management.',
       fullDesc: 'Our merchandisers source products to your exact specifications. Every project is assigned a dedicated two-member team to maintain continuous communication and follow-ups between buyers and factories. Combined with proactive Order Management, we provide regular updates throughout the entire production process along with customs clearance and trade compliance.',
       icon: 'globe',
-      image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=85',
+      image: 'assets/images/work/work-05-european-buyer-visit.jpg',
       caseStudy: 'Managed end-to-end export compliance and customs documentation for 85+ forty-foot containers of handcrafted furniture & textiles across the US, UK, and EU.',
       deliverables: ['Dedicated 2-Member Merchandising Team', 'Live Order Management Updates', 'Customs & Export Documentation']
     },
@@ -67,7 +67,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Target market analysis, competitor benchmarking, and consumer trends.',
       fullDesc: 'Deep-dive target market analysis, competitor price benchmarking, and global consumer trend forecasting. Operating across 4 regional offices in key Indian production cities, our specialists map raw material availability, artisanal craft clusters, and factory capabilities to keep your seasonal collections ahead of market demand.',
       icon: 'search',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85',
+      image: 'assets/images/work/work-03-ihgf-delhi-fair.jpg',
       caseStudy: 'Delivered a seasonal trend & material feasibility study for a UK lifestyle brand, resulting in a bestselling sustainable jute & acacia wood collection.',
       deliverables: ['Competitor Price Benchmarking', 'Artisanal & Material Cluster Mapping', 'Seasonal Consumer Trend Reports']
     },
@@ -77,7 +77,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Product inspection, compliance verification, and standard maintenance.',
       fullDesc: 'Our QA team averages over 10 years of trade experience. We establish pre-production checklists with factory supervisory teams and conduct a minimum of three inspection stages (Pre-Production, Inline, and Pre-Shipment) for all shipments. Our expertise includes production planning, forecasting, vendor evaluation, and social compliance and packaging audits.',
       icon: 'shield-check',
-      image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=85',
+      image: 'assets/images/work/work-09-parquet-table-measurement.jpg',
       caseStudy: 'Identified and rectified finish defects during inline inspection for a 12,000-unit US furniture & lighting order, ensuring 100% defect-free on-time delivery.',
       deliverables: ['Minimum 3 Inspection Stages', 'Pre-Production Checklists', 'Vendor Evaluation & Packaging Audits']
     },
@@ -87,7 +87,7 @@ const DEFAULT_CMS_DATA = {
       shortDesc: 'Freight forwarding, warehousing, and international shipping coordination.',
       fullDesc: 'We handle consolidation planning, export documentation, and real-time cargo tracking through to final delivery. Backed by a production capacity exceeding 100+ containers per month across 50+ factories, we operate as a vertically integrated company managing the complete process from factory shipping to final door delivery.',
       icon: 'truck',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85',
+      image: 'assets/images/work/work-12-container-loading-supervision.jpg',
       caseStudy: 'Consolidated shipments from 9 artisan clusters in Rajasthan and UP into synchronized FOB & DDP deliveries for a leading Australian retail chain.',
       deliverables: ['Multi-Cluster Consolidation Planning', 'Documentation & Cargo Tracking', 'Vertically Integrated Door Delivery']
     }
@@ -99,7 +99,7 @@ const DEFAULT_CMS_DATA = {
       title: 'FURNITURE',
       group: 'furniture',
       featured: true,
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+      image: 'assets/images/work/work-01-sofa-warehouse.jpg',
       subcategories: ['Bedroom Furniture', 'Living Room Sets', 'Dining Room Tables & Chairs', 'Accent & Coffee Tables', 'Solid Wood & Cane Collections']
     },
     {
@@ -197,41 +197,41 @@ const DEFAULT_CMS_DATA = {
     {
       id: 'prd-1',
       sku: 'XP-FUR-101',
-      title: 'Solid Mango Wood & Cane Sideboard',
+      title: 'Solid Mango Wood & Iron Sliding-Door Sideboard',
       category: 'Furniture',
       categoryKey: 'furniture',
-      material: 'Kiln-Dried Mango Wood & Natural Rattan Cane',
+      material: 'Kiln-Dried Mango Wood & Powder-Coated Iron Track',
       dimensions: '160 x 45 x 80 cm | KD / Assembled',
       moq: '25 Pcs',
       origin: 'Jodhpur Cluster',
-      image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Three-door handcrafted solid mango wood credenza featuring natural woven rattan cane panels, adjustable internal shelving, and matte water-based lacquer finish.'
+      image: 'assets/images/work/work-04-sideboard-warehouse.jpg',
+      shortDesc: 'Handcrafted solid mango wood sideboard credenza featuring heavy-gauge black iron sliding barn doors, internal shelving, and natural matte finish.'
     },
     {
       id: 'prd-2',
       sku: 'XP-FUR-102',
-      title: 'Industrial Reclaimed Acacia Dining Table',
+      title: 'Herringbone Parquet Mango Wood Dining Table',
       category: 'Furniture',
       categoryKey: 'furniture',
-      material: 'Solid Seasoned Acacia Wood & Powder-Coated Iron',
-      dimensions: '200 x 100 x 76 cm | KD Metal Legs',
+      material: 'Solid Seasoned Mango Wood & Spider Iron Base',
+      dimensions: 'Dia 150 cm x H 76 cm | KD Metal Legs',
       moq: '20 Pcs',
       origin: 'Jodhpur Cluster',
-      image: 'https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Live-edge and straight-edge dining table crafted from sustainably harvested Indian acacia wood paired with heavy-gauge matte black iron legs.'
+      image: 'assets/images/work/work-08-dining-table-team-qa.jpg',
+      shortDesc: 'Hand-assembled herringbone parquet solid wood round dining table paired with heavy-gauge matte black spider iron legs.'
     },
     {
       id: 'prd-3',
       sku: 'XP-FUR-103',
-      title: 'Bouclé & Solid Ash Lounge Accent Chair',
+      title: 'Handcrafted Vintage Leather Chesterfield Sofa',
       category: 'Furniture',
       categoryKey: 'furniture',
-      material: 'Solid Ash Wood Frame & 520 GSM Textured Bouclé',
-      dimensions: '74 x 78 x 79 cm | High-Resilience Foam',
-      moq: '30 Pcs',
+      material: 'Full-Grain Buff Leather & Seasoned Hardwood Frame',
+      dimensions: '220 x 92 x 78 cm | Deep Button-Tufted',
+      moq: '15 Pcs',
       origin: 'Jodhpur Cluster',
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
-      shortDesc: 'Ergonomically curved lounge armchair upholstered in European-grade ivory bouclé over a mortise-and-tenon solid hardwood frame.'
+      image: 'assets/images/work/work-01-sofa-warehouse.jpg',
+      shortDesc: 'Heirloom deep-button tufted Chesterfield 3-seater sofa upholstered in hand-burnished cognac full-grain leather with brass nailhead trim.'
     },
 
     // 02. LAMPS & LIGHTING (3 Sample Products)
@@ -703,7 +703,7 @@ const DEFAULT_CMS_DATA = {
       badge: 'Executive',
       specialty: 'Supply Chain, Quality & Operations Excellence',
       bio: 'Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.',
-      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/work/work-02-order-file-founder.jpg'
     }
   ],
 
@@ -841,20 +841,48 @@ const XporusStore = {
       if (mergedSettings.email === 'contact@xporusinternational.com') {
         mergedSettings.email = DEFAULT_CMS_DATA.settings.email;
       }
+      const migratedServices = (parsed.services || DEFAULT_CMS_DATA.services).map((srv, idx) => {
+        const defSrv = DEFAULT_CMS_DATA.services.find((d) => d.id === srv.id) || DEFAULT_CMS_DATA.services[idx];
+        if (defSrv && (!srv.image || srv.image.includes('images.unsplash.com'))) {
+          return { ...srv, image: defSrv.image };
+        }
+        return srv;
+      });
+      const migratedCategories = (parsed.categories || DEFAULT_CMS_DATA.categories).map((cat) => {
+        if (cat.id === 'cat-1' && cat.image && cat.image.includes('images.unsplash.com')) {
+          return { ...cat, image: DEFAULT_CMS_DATA.categories[0].image };
+        }
+        return cat;
+      });
+      const migratedProducts = (
+        Array.isArray(parsed.products) && parsed.products.length > 0
+          ? parsed.products
+          : DEFAULT_CMS_DATA.products
+      ).map((prd) => {
+        if (['prd-1', 'prd-2', 'prd-3'].includes(prd.id) && prd.image && prd.image.includes('images.unsplash.com')) {
+          const defPrd = DEFAULT_CMS_DATA.products.find((d) => d.id === prd.id);
+          return defPrd ? { ...prd, title: defPrd.title, material: defPrd.material, dimensions: defPrd.dimensions, image: defPrd.image, shortDesc: defPrd.shortDesc } : prd;
+        }
+        return prd;
+      });
+      const rawTeam =
+        Array.isArray(parsed.team) &&
+        !(parsed.team.length === 4 && parsed.team[2]?.id === 'tm-3' && parsed.team[3]?.id === 'tm-4')
+          ? parsed.team
+          : DEFAULT_CMS_DATA.team;
+      const migratedTeam = rawTeam.map((tm) => {
+        if (tm.id === 'tm-2' && tm.image && tm.image.includes('images.unsplash.com')) {
+          return { ...tm, image: DEFAULT_CMS_DATA.team[1].image };
+        }
+        return tm;
+      });
       return {
         settings: mergedSettings,
         metrics: parsed.metrics || DEFAULT_CMS_DATA.metrics,
-        services: parsed.services || DEFAULT_CMS_DATA.services,
-        categories: parsed.categories || DEFAULT_CMS_DATA.categories,
-        products:
-          Array.isArray(parsed.products) && parsed.products.length > 0
-            ? parsed.products
-            : DEFAULT_CMS_DATA.products,
-        team:
-          Array.isArray(parsed.team) &&
-          !(parsed.team.length === 4 && parsed.team[2]?.id === 'tm-3' && parsed.team[3]?.id === 'tm-4')
-            ? parsed.team
-            : DEFAULT_CMS_DATA.team,
+        services: migratedServices,
+        categories: migratedCategories,
+        products: migratedProducts,
+        team: migratedTeam,
         testimonials: parsed.testimonials || DEFAULT_CMS_DATA.testimonials,
         inquiries: parsed.inquiries || DEFAULT_CMS_DATA.inquiries,
         subscribers: parsed.subscribers || DEFAULT_CMS_DATA.subscribers

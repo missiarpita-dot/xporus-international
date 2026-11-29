@@ -240,12 +240,12 @@
           <!-- Right Column: Dual Overlapping Imagery (Shipping Logistics + Handcrafted Furniture) -->
           <div class="lg:col-span-5 relative">
             <div class="grid grid-cols-12 gap-4 items-center relative">
-              <!-- Image 1: Global Container Freight Logistics -->
+              <!-- Image 1: Real 40ft Container Loading Supervision -->
               <div class="col-span-6 relative">
                 <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[3/4] bg-slate-100">
                   <img
-                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=85"
-                    alt="Global Container Freight & Export Logistics — Xporus International"
+                    src="assets/images/work/work-12-container-loading-supervision.jpg"
+                    alt="40ft Container Loading Supervision & Export Logistics — Xporus International"
                     class="w-full h-full object-cover"
                     fetchpriority="high"
                     width="350"
@@ -258,17 +258,17 @@
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <p class="text-[11px] font-extrabold text-slate-900 leading-tight">250+ Audited Factories</p>
-                    <p class="text-[10px] font-medium text-slate-500">Pan-India Supply Clusters</p>
+                    <p class="text-[11px] font-extrabold text-slate-900 leading-tight">50+ Partner Factories</p>
+                    <p class="text-[10px] font-medium text-slate-500">3-Stage On-Ground QA</p>
                   </div>
                 </div>
               </div>
-              <!-- Image 2: Handcrafted Indian Wooden Designer Armchair -->
+              <!-- Image 2: Real On-Ground 3-Stage Quality Assurance Inspection -->
               <div class="col-span-6 pt-8 relative">
                 <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[3/4] bg-slate-100">
                   <img
-                    src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=700&q=85"
-                    alt="Handcrafted Solid Wood & Cane Furniture from Jodhpur, India"
+                    src="assets/images/work/work-09-parquet-table-measurement.jpg"
+                    alt="On-Ground 3-Stage Quality Assurance Inspection in Jodhpur, India"
                     class="w-full h-full object-cover"
                     fetchpriority="high"
                     width="350"
@@ -357,6 +357,59 @@
     </section>
 
     <!-- ======================================================================
+         5B. OUR WORK & ON-GROUND QUALITY TESTING CAROUSEL SECTION
+         ====================================================================== -->
+    <section id="our-work" class="py-16 lg:py-24 bg-[#091128] text-white border-t border-slate-800 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30">
+              <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+              ON-GROUND EXECUTION &amp; 3-STAGE QA
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-normal text-white font-heading tracking-tight" style="color: #FFFFFF !important;">
+              Our Work &amp; <span class="text-blue-400 font-semibold">Quality Testing in Action</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Real factory-floor inspections across our production clusters—covering pre-production white-wood checks, inline dimensional verification, master carton packaging audits, buyer visits, and container loading supervision.
+            </p>
+          </div>
+
+          <!-- Carousel Navigation Controls -->
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="work-slide-counter" class="text-xs font-semibold text-blue-300 tabular-nums mr-1">
+              Slide 1 / 5
+            </span>
+            <button
+              id="work-prev-btn"
+              type="button"
+              aria-label="Previous Quality Inspection Slide"
+              class="w-11 h-11 rounded-xl bg-[#0F1B38] border border-[#2B3F6C] text-white hover:bg-blue-600 hover:border-blue-500 flex items-center justify-center transition-all shadow-sm"
+            >
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button
+              id="work-next-btn"
+              type="button"
+              aria-label="Next Quality Inspection Slide"
+              class="w-11 h-11 rounded-xl bg-[#0F1B38] border border-[#2B3F6C] text-white hover:bg-blue-600 hover:border-blue-500 flex items-center justify-center transition-all shadow-sm"
+            >
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Card Carousel Viewport -->
+        <div id="work-carousel-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated by main.js with real client inspection photos -->
+        </div>
+
+        <!-- Carousel Pagination Dots -->
+        <div id="work-carousel-dots" class="flex items-center justify-center gap-2 mt-8"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
          6. LEADERSHIP & MANAGEMENT TEAM SECTION (4 Co-Founders)
          ====================================================================== -->
     <section id="team" class="py-16 lg:py-24 bg-slate-50/70 border-t border-slate-200/60">
@@ -373,8 +426,8 @@
           </p>
         </div>
 
-        <!-- 2 Co-Founders Side-by-Side Executive Grid -->
-        <div id="team-grid" class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+        <!-- 2 Co-Founders Side-by-Side Executive Grid (Full Width Matching Testimonials Grid) -->
+        <div id="team-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- Dynamically populated by main.js -->
         </div>
       </div>
@@ -728,7 +781,7 @@
   </div>
 
   <!-- Shared CMS Data Store & Frontend Controller -->
-  <script src="assets/js/store.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/store.js?v=20261129"></script>
+  <script src="assets/js/main.js?v=20261129"></script>
 </body>
 </html>
