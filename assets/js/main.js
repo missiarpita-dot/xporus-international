@@ -640,7 +640,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderOurWorkCarousel() {
     const grid = document.getElementById('work-carousel-grid');
     const dotsWrap = document.getElementById('work-carousel-dots');
-    const counterEl = document.getElementById('work-slide-counter');
     if (!grid || !dotsWrap) return;
 
     const perSlide = 3;
@@ -652,36 +651,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentWorkSlide >= slides.length) currentWorkSlide = 0;
     const activeItems = slides[currentWorkSlide] || slides[0];
 
-    if (counterEl) {
-      counterEl.textContent = `Slide ${currentWorkSlide + 1} / ${slides.length}`;
-    }
-
     grid.innerHTML = activeItems
       .map(
         (item) => `
-      <div class="bg-[#0F1B38] rounded-2xl border border-[#2B3F6C] overflow-hidden shadow-lg hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group">
-        <div>
-          <div class="relative h-64 sm:h-72 overflow-hidden bg-slate-900">
-            <img
-              src="${escapeHtml(item.image)}"
-              alt="${escapeHtml(item.title)} — Xporus International Quality Inspection"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#091128] via-transparent to-transparent opacity-80"></div>
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-md">
-              ${escapeHtml(item.badge)}
-            </span>
-          </div>
-
-          <div class="p-6">
-            <h3 class="text-lg sm:text-xl font-semibold text-white font-heading mb-2" style="color: #FFFFFF !important;">
-              ${escapeHtml(item.title)}
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              ${escapeHtml(item.caption)}
-            </p>
-          </div>
+      <div class="bg-[#0F1B38] rounded-2xl border border-[#2B3F6C] overflow-hidden shadow-lg hover:border-blue-400 transition-all duration-300 group">
+        <div class="relative h-72 sm:h-80 overflow-hidden bg-slate-900">
+          <img
+            src="${escapeHtml(item.image)}"
+            alt="Xporus International Quality Inspection"
+            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
         </div>
       </div>
     `
@@ -731,7 +711,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sec && sec.matches(':hover')) return;
         currentWorkSlide = (currentWorkSlide + 1) % slides.length;
         renderOurWorkCarousel();
-      }, 4500);
+      }, 3200);
     }
   }
 
