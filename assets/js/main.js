@@ -636,83 +636,132 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ==========================================================================
      4A-2. Render "Our Work & Quality Testing in Action" Image Carousel (Homepage)
+     Continuous Right-to-Left Auto-Scroll (Image-Only Cards)
      ========================================================================== */
   function renderOurWorkCarousel() {
     const grid = document.getElementById('work-carousel-grid');
     const dotsWrap = document.getElementById('work-carousel-dots');
-    if (!grid || !dotsWrap) return;
+    if (!grid) return;
 
-    const perSlide = 3;
-    const slides = [];
-    for (let i = 0; i < OUR_WORK_GALLERY.length; i += perSlide) {
-      slides.push(OUR_WORK_GALLERY.slice(i, i + perSlide));
+    const total = OUR_WORK_GALLERY.length;
+    if (total === 0) return;
+
+    // Duplicate items so the right-to-left sliding track loops seamlessly
+    const trackItems = [...OUR_WORK_GALLERY, ...OUR_WORK_GALLERY];
+
+    // Only build the DOM track once so auto-scroll CSS transitions stay smooth
+    if (!grid.querySelector('#work-slider-track')) {
+      grid.className = 'overflow-hidden relative w-full';
+      grid.innerHTML = `
+        <div
+          id="work-slider-track"
+          class="flex items-stretch transition-transform duration-700 ease-in-out"
+          style="will-change: transform;"
+        >
+          ${trackItems
+            .map(
+              (item) => `
+            <div class="work-slide-card shrink-0 w-full md:w-1/2 lg:w-1/3 px-3">
+              <div class="bg-[#0F1B38] rounded-2xl border border-[#2B3F6C] overflow-hidden shadow-lg hover:border-blue-400 transition-all duration-300 group">
+                <div class="relative h-72 sm:h-80 overflow-hidden bg-slate-900">
+                  <img
+                    src="${escapeHtml(item.image)}"
+                    alt="Xporus International Quality Inspection"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      `;
     }
 
-    if (currentWorkSlide >= slides.length) currentWorkSlide = 0;
-    const activeItems = slides[currentWorkSlide] || slides[0];
+    const updateWorkCarouselPosition = (animate = true) => {
+      const track = document.getElementById('work-slider-track');
+      if (!track) return;
+      const firstCard = track.querySelector('.work-slide-card');
+      const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
 
-    grid.innerHTML = activeItems
-      .map(
-        (item) => `
-      <div class="bg-[#0F1B38] rounded-2xl border border-[#2B3F6C] overflow-hidden shadow-lg hover:border-blue-400 transition-all duration-300 group">
-        <div class="relative h-72 sm:h-80 overflow-hidden bg-slate-900">
-          <img
-            src="${escapeHtml(item.image)}"
-            alt="Xporus International Quality Inspection"
-            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    `
-      )
-      .join('');
+      track.style.transition = animate ? 'transform 700ms ease-in-out' : 'none';
+      track.style.transform = `translate3d(-${currentWorkSlide * cardWidth}px, 0, 0)`;
 
-    dotsWrap.innerHTML = slides
-      .map(
+      if (dotsWrap) {
+        const activeDot = ((currentWorkSlide % total) + total) % total;
+        dotsWrap.querySelectorAll('.work-dot').forEach((d, idx) => {
+          d.className = `work-dot h-2.5 rounded-full transition-all ${
+            idx === activeDot ? 'w-8 bg-blue-500' : 'w-2.5 bg-slate-600 hover:bg-slate-400'
+          }`;
+        });
+      }
+    };
+
+    if (dotsWrap && dotsWrap.children.length !== total) {
+      dotsWrap.innerHTML = OUR_WORK_GALLERY.map(
         (_, idx) => `
-      <button
-        type="button"
-        data-work-slide="${idx}"
-        aria-label="Go to Our Work slide ${idx + 1}"
-        class="work-dot h-2.5 rounded-full transition-all ${
-          idx === currentWorkSlide ? 'w-8 bg-blue-500' : 'w-2.5 bg-slate-600 hover:bg-slate-400'
-        }"
-      ></button>
-    `
-      )
-      .join('');
+        <button
+          type="button"
+          data-work-slide="${idx}"
+          aria-label="Go to Quality Inspection image ${idx + 1}"
+          class="work-dot h-2.5 rounded-full transition-all ${
+            idx === currentWorkSlide % total ? 'w-8 bg-blue-500' : 'w-2.5 bg-slate-600 hover:bg-slate-400'
+          }"
+        ></button>
+      `
+      ).join('');
 
-    dotsWrap.querySelectorAll('.work-dot').forEach((dot) => {
-      dot.addEventListener('click', () => {
-        currentWorkSlide = Number(dot.getAttribute('data-work-slide'));
-        renderOurWorkCarousel();
+      dotsWrap.querySelectorAll('.work-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          currentWorkSlide = Number(dot.getAttribute('data-work-slide'));
+          updateWorkCarouselPosition(true);
+        });
       });
-    });
+    }
+
+    const stepNextRightToLeft = () => {
+      currentWorkSlide += 1;
+      updateWorkCarouselPosition(true);
+      if (currentWorkSlide >= total) {
+        setTimeout(() => {
+          currentWorkSlide = 0;
+          updateWorkCarouselPosition(false);
+        }, 720);
+      }
+    };
+
+    const stepPrevLeftToRight = () => {
+      if (currentWorkSlide <= 0) {
+        currentWorkSlide = total;
+        updateWorkCarouselPosition(false);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            currentWorkSlide = total - 1;
+            updateWorkCarouselPosition(true);
+          });
+        });
+      } else {
+        currentWorkSlide -= 1;
+        updateWorkCarouselPosition(true);
+      }
+    };
 
     const prevBtn = document.getElementById('work-prev-btn');
     const nextBtn = document.getElementById('work-next-btn');
-    if (prevBtn) {
-      prevBtn.onclick = () => {
-        currentWorkSlide = (currentWorkSlide - 1 + slides.length) % slides.length;
-        renderOurWorkCarousel();
-      };
-    }
-    if (nextBtn) {
-      nextBtn.onclick = () => {
-        currentWorkSlide = (currentWorkSlide + 1) % slides.length;
-        renderOurWorkCarousel();
-      };
+    if (prevBtn) prevBtn.onclick = stepPrevLeftToRight;
+    if (nextBtn) nextBtn.onclick = stepNextRightToLeft;
+
+    updateWorkCarouselPosition(false);
+
+    if (!window._xporusWorkResizeBound) {
+      window._xporusWorkResizeBound = true;
+      window.addEventListener('resize', () => updateWorkCarouselPosition(false));
     }
 
-    if (!workCarouselTimer) {
-      workCarouselTimer = setInterval(() => {
-        const sec = document.getElementById('our-work');
-        if (sec && sec.matches(':hover')) return;
-        currentWorkSlide = (currentWorkSlide + 1) % slides.length;
-        renderOurWorkCarousel();
-      }, 3200);
-    }
+    if (workCarouselTimer) clearInterval(workCarouselTimer);
+    workCarouselTimer = setInterval(stepNextRightToLeft, 2400);
   }
 
   function initCategorySearchAndFilters() {
