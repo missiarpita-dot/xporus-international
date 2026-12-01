@@ -178,7 +178,7 @@ function fetch_all_cms_data(PDO $pdo): array {
     }
 
     // 6. Team (Auto-sync Swati Yadav image if legacy DB had previous photo)
-    $pdo->exec("UPDATE `team_members` SET `image` = 'assets/images/work/work-01-sofa-warehouse.jpg' WHERE `id` = 'tm-2' AND (`image` LIKE '%images.unsplash.com%' OR `image` LIKE '%work-02-order-file-founder%')");
+    $pdo->exec("UPDATE `team_members` SET `image` = 'assets/images/work/work-01-sofa-warehouse.webp' WHERE `id` = 'tm-2' AND (`image` LIKE '%images.unsplash.com%' OR `image` LIKE '%work-02-order-file-founder%')");
     $team = [];
     $stmt = $pdo->query("SELECT * FROM `team_members` ORDER BY `sort_order` ASC");
     foreach ($stmt->fetchAll() as $row) {

@@ -25,67 +25,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const OUR_WORK_GALLERY = [
     {
-      image: 'assets/images/work/work-09-parquet-table-measurement.jpg',
+      image: 'assets/images/work/work-09-parquet-table-measurement.webp',
       badge: 'Stage 02 • Inline QA Check',
       title: 'Parquet Tabletop Dimensional Audit',
       caption: 'On-ground precision measurement against approved buyer ORDER FILE tolerances on the Jodhpur factory floor.'
     },
     {
-      image: 'assets/images/work/work-07-carton-packaging-audit.jpg',
+      image: 'assets/images/work/work-07-carton-packaging-audit.webp',
       badge: 'Stage 03 • Pre-Shipment QA',
       title: 'Master Carton & Transit Packaging Test',
       caption: 'Verifying export carton dimensions, corrugated ply strength, and barcode labeling before container stuffing.'
     },
     {
-      image: 'assets/images/work/work-12-container-loading-supervision.jpg',
+      image: 'assets/images/work/work-12-container-loading-supervision.webp',
       badge: 'Logistics • Door-to-Door',
       title: '40ft Container Loading Supervision',
       caption: 'On-site supervision inside 40HQ containers ensuring moisture-free floor-to-ceiling carton stacking.'
     },
     {
-      image: 'assets/images/work/work-05-european-buyer-visit.jpg',
+      image: 'assets/images/work/work-05-european-buyer-visit.webp',
       badge: 'Clientele • Factory Tour',
       title: 'European Buyer On-Site Sample Sign-Off',
       caption: 'Hosting international retail buyers at our manufacturing clusters for final collection approval.'
     },
     {
-      image: 'assets/images/work/work-08-dining-table-team-qa.jpg',
+      image: 'assets/images/work/work-08-dining-table-team-qa.webp',
       badge: 'Team QA • Batch Inspection',
       title: '4-Member Technical QA Team Inspection',
       caption: 'Simultaneous surface, joinery, and diameter verification across batch production runs.'
     },
     {
-      image: 'assets/images/work/work-13-raw-wood-stage-check.jpg',
+      image: 'assets/images/work/work-13-raw-wood-stage-check.webp',
       badge: 'Stage 01 • Pre-Production',
       title: 'White-Wood & Raw Timber Verification',
       caption: 'Inspecting kiln-dried raw wood construction and joinery accuracy prior to staining and lacquering.'
     },
     {
-      image: 'assets/images/work/work-04-sideboard-warehouse.jpg',
+      image: 'assets/images/work/work-04-sideboard-warehouse.webp',
       badge: 'Merchandising • Production',
       title: 'Solid Wood & Iron Sideboard Line Audit',
       caption: 'Checking sliding hardware alignment, matte lacquer finish consistency, and internal shelving.'
     },
     {
-      image: 'assets/images/work/work-14-resin-table-sampling.jpg',
+      image: 'assets/images/work/work-14-resin-table-sampling.webp',
       badge: 'Consultancy • Sampling',
       title: 'Custom Resin & Wood Prototype Testing',
       caption: 'Recording custom sample dimensions and material specifications during new product development.'
     },
     {
-      image: 'assets/images/work/work-06-cabinet-tape-check.jpg',
+      image: 'assets/images/work/work-06-cabinet-tape-check.webp',
       badge: 'Inline QA • Hardware Check',
       title: 'Cabinet Frame & Iron Track Inspection',
       caption: 'Hands-on verification of structural squareness and iron sliding-door clearance on the production floor.'
     },
     {
-      image: 'assets/images/work/work-10-factory-batch-inspection.jpg',
+      image: 'assets/images/work/work-10-factory-batch-inspection.webp',
       badge: 'Scale • 50+ Factories',
       title: 'High-Volume Dining Collection QA Run',
       caption: 'Managing multi-container production batches with dedicated on-ground quality engineers.'
     },
     {
-      image: 'assets/images/work/work-03-ihgf-delhi-fair.jpg',
+      image: 'assets/images/work/work-03-ihgf-delhi-fair.webp',
       badge: 'Global Trade • EPCH Fair',
       title: 'IHGF Delhi Export Fair Representation',
       caption: 'Showcasing seasonal Indian handcrafted furniture, lighting, and home décor trends to global buyers.'
@@ -326,12 +326,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) return;
 
     const defaultServiceImages = [
-      'assets/images/work/work-14-resin-table-sampling.jpg',
-      'assets/images/work/work-13-raw-wood-stage-check.jpg',
-      'assets/images/work/work-05-european-buyer-visit.jpg',
-      'assets/images/work/work-03-ihgf-delhi-fair.jpg',
-      'assets/images/work/work-09-parquet-table-measurement.jpg',
-      'assets/images/work/work-12-container-loading-supervision.jpg'
+      'assets/images/work/work-14-resin-table-sampling.webp',
+      'assets/images/work/work-13-raw-wood-stage-check.webp',
+      'assets/images/work/work-05-european-buyer-visit.webp',
+      'assets/images/work/work-03-ihgf-delhi-fair.webp',
+      'assets/images/work/work-09-parquet-table-measurement.webp',
+      'assets/images/work/work-12-container-loading-supervision.webp'
     ];
 
     const services = cmsData.services || [];

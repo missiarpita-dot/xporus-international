@@ -12,7 +12,7 @@ Complete responsive corporate B2B sourcing & trade consulting website + real-tim
 - **[assets/js/store.js](file:///C:/Users/a_sah/.gemini/antigravity/scratch/Xp/assets/js/store.js)** — Centralized CMS Data Store synchronizing `index.html` and `admin.html` in real time.
 - **[assets/js/main.js](file:///C:/Users/a_sah/.gemini/antigravity/scratch/Xp/assets/js/main.js)** — Frontend interactive controller.
 - **[assets/js/admin.js](file:///C:/Users/a_sah/.gemini/antigravity/scratch/Xp/assets/js/admin.js)** — Admin Panel CRUD controller.
-- **[assets/images/xporus_logo.png](file:///C:/Users/a_sah/.gemini/antigravity/scratch/Xp/assets/images/xporus_logo.png)** — Official Xporus International brand logo.
+- **[assets/images/xporus_logo.webp](file:///C:/Users/a_sah/.gemini/antigravity/scratch/Xp/assets/images/xporus_logo.webp)** — Official Xporus International brand logo.
 
 ---
 
