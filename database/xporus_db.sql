@@ -359,8 +359,8 @@ CREATE TABLE `team_members` (
 LOCK TABLES `team_members` WRITE;
 /*!40000 ALTER TABLE `team_members` DISABLE KEYS */;
 INSERT INTO `team_members` VALUES
-('tm-1','Rohit Joshi','Co-Founder','Executive','Global Strategy & Business Consultancy','Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America and Europe.','https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80',1),
-('tm-2','Swati Yadav','Co-Founder','Executive','Supply Chain & Operations Excellence','Leads vendor onboarding, ethical compliance audits, and end-to-end production scheduling across 250+ partner factories.','assets/images/work/work-02-order-file-founder.webp',2);
+('tm-1','Swati Yadav','Co-Founder','Executive','Supply Chain, Quality & Operations Excellence','Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.','assets/images/work/work-01-sofa-warehouse.webp',1),
+('tm-2','Girija Srivastava','Co-Founder','Executive','Global Strategy & Business Consultancy','Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.','assets/images/team/girija-srivastava.webp',2);
 /*!40000 ALTER TABLE `team_members` ENABLE KEYS */;
 UNLOCK TABLES;
 

@@ -177,8 +177,14 @@ function fetch_all_cms_data(PDO $pdo): array {
         ];
     }
 
-    // 6. Team (Auto-sync Swati Yadav image if legacy DB had previous photo)
-    $pdo->exec("UPDATE `team_members` SET `image` = 'assets/images/work/work-01-sofa-warehouse.webp' WHERE `id` = 'tm-2' AND (`image` LIKE '%images.unsplash.com%' OR `image` LIKE '%work-02-order-file-founder%')");
+    // 6. Team (Auto-sync legacy Rohit Joshi entry to Swati Yadav & Girija Srivastava)
+    $legacyCheck = $pdo->query("SELECT COUNT(*) FROM `team_members` WHERE LOWER(`name`) = 'rohit joshi'")->fetchColumn();
+    if ($legacyCheck > 0) {
+        $pdo->exec("DELETE FROM `team_members`");
+        $pdo->exec("INSERT INTO `team_members` (`id`, `name`, `role`, `badge`, `specialty`, `bio`, `image`, `sort_order`) VALUES
+          ('tm-1', 'Swati Yadav', 'Co-Founder', 'Executive', 'Supply Chain, Quality & Operations Excellence', 'Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.', 'assets/images/work/work-01-sofa-warehouse.webp', 1),
+          ('tm-2', 'Girija Srivastava', 'Co-Founder', 'Executive', 'Global Strategy & Business Consultancy', 'Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.', 'assets/images/team/girija-srivastava.webp', 2)");
+    }
     $team = [];
     $stmt = $pdo->query("SELECT * FROM `team_members` ORDER BY `sort_order` ASC");
     foreach ($stmt->fetchAll() as $row) {

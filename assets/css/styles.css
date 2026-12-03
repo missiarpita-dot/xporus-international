@@ -189,10 +189,11 @@ p, li, dd, blockquote, input, textarea, select {
   z-index: 20;
 }
 
-/* Pro Max Service Card Hover Physics & Top Accent Bar */
+/* Pro Max Service Card Hover Physics & Permanent Top Accent Bar */
 .service-card {
   position: relative;
   overflow: hidden;
+  border-color: rgba(37, 99, 235, 0.35);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -204,7 +205,7 @@ p, li, dd, blockquote, input, textarea, select {
   right: 0;
   height: 3px;
   background: linear-gradient(90deg, #2563EB, #60A5FA);
-  transform: scaleX(0);
+  transform: scaleX(1);
   transform-origin: left;
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -212,7 +213,7 @@ p, li, dd, blockquote, input, textarea, select {
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 22px 40px -12px rgba(37, 99, 235, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
-  border-color: rgba(37, 99, 235, 0.35);
+  border-color: rgba(37, 99, 235, 0.55);
 }
 
 .service-card:hover::before {

@@ -39,7 +39,7 @@ const DEFAULT_CMS_DATA = {
       icon: 'briefcase',
       image: 'assets/images/work/work-14-resin-table-sampling.webp',
       caseStudy: 'Guided a US-based multi-store home retailer in restructuring their Indian vendor portfolio, achieving a 22% cost reduction within two quarters.',
-      deliverables: ['Strategic Sourcing Roadmap', 'Design & Full Development', 'Supplier Portfolio Optimization', 'Cost-Benefit Restructuring']
+      deliverables: ['Strategic Sourcing Roadmap', 'Design & Full Development']
     },
     {
       id: 'srv-2',
@@ -49,7 +49,7 @@ const DEFAULT_CMS_DATA = {
       icon: 'trending-up',
       image: 'assets/images/work/work-13-raw-wood-stage-check.webp',
       caseStudy: 'Negotiated favorable multi-year pricing agreements and hedging structures for a European distributor, protecting margins against raw material fluctuations.',
-      deliverables: ['Global Best Practices (GBP)', 'Social & Environmental Audits', 'Financial & Margin Forecasting', 'Supply Chain Risk Mitigation']
+      deliverables: ['Global Best Practices (GBP)', 'Social & Environmental Audits']
     },
     {
       id: 'srv-3',
@@ -59,7 +59,7 @@ const DEFAULT_CMS_DATA = {
       icon: 'globe',
       image: 'assets/images/work/work-05-european-buyer-visit.webp',
       caseStudy: 'Managed end-to-end export compliance and customs documentation for 85+ forty-foot containers of handcrafted furniture & textiles across the US, UK, and EU.',
-      deliverables: ['Dedicated 2-Member Merchandising Team', 'Live Order Management Updates', 'Customs & Export Documentation']
+      deliverables: ['Dedicated 2-Member Merchandising Team', 'Live Order Management Updates']
     },
     {
       id: 'srv-4',
@@ -69,7 +69,7 @@ const DEFAULT_CMS_DATA = {
       icon: 'search',
       image: 'assets/images/work/work-03-ihgf-delhi-fair.webp',
       caseStudy: 'Delivered a seasonal trend & material feasibility study for a UK lifestyle brand, resulting in a bestselling sustainable jute & acacia wood collection.',
-      deliverables: ['Competitor Price Benchmarking', 'Artisanal & Material Cluster Mapping', 'Seasonal Consumer Trend Reports']
+      deliverables: ['Competitor Price Benchmarking', 'Artisanal & Material Cluster Mapping']
     },
     {
       id: 'srv-5',
@@ -79,7 +79,7 @@ const DEFAULT_CMS_DATA = {
       icon: 'shield-check',
       image: 'assets/images/work/work-09-parquet-table-measurement.webp',
       caseStudy: 'Identified and rectified finish defects during inline inspection for a 12,000-unit US furniture & lighting order, ensuring 100% defect-free on-time delivery.',
-      deliverables: ['Minimum 3 Inspection Stages', 'Pre-Production Checklists', 'Vendor Evaluation & Packaging Audits']
+      deliverables: ['Minimum 3 Inspection Stages', 'Pre-Production Checklists']
     },
     {
       id: 'srv-6',
@@ -89,7 +89,7 @@ const DEFAULT_CMS_DATA = {
       icon: 'truck',
       image: 'assets/images/work/work-12-container-loading-supervision.webp',
       caseStudy: 'Consolidated shipments from 9 artisan clusters in Rajasthan and UP into synchronized FOB & DDP deliveries for a leading Australian retail chain.',
-      deliverables: ['Multi-Cluster Consolidation Planning', 'Documentation & Cargo Tracking', 'Vertically Integrated Door Delivery']
+      deliverables: ['Multi-Cluster Consolidation Planning', 'Documentation & Cargo Tracking']
     }
   ],
 
@@ -542,21 +542,21 @@ const DEFAULT_CMS_DATA = {
   team: [
     {
       id: 'tm-1',
-      name: 'Rohit Joshi',
-      role: 'Co-Founder',
-      badge: 'Executive',
-      specialty: 'Global Strategy & Business Consultancy',
-      bio: 'Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.',
-      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      id: 'tm-2',
       name: 'Swati Yadav',
       role: 'Co-Founder',
       badge: 'Executive',
       specialty: 'Supply Chain, Quality & Operations Excellence',
       bio: 'Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.',
       image: 'assets/images/work/work-01-sofa-warehouse.webp'
+    },
+    {
+      id: 'tm-2',
+      name: 'Girija Srivastava',
+      role: 'Co-Founder',
+      badge: 'Executive',
+      specialty: 'Global Strategy & Business Consultancy',
+      bio: 'Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.',
+      image: 'assets/images/team/girija-srivastava.webp?v=2'
     }
   ],
 
@@ -725,17 +725,17 @@ const XporusStore = {
           }
           return prd;
         });
-      const rawTeam =
-        Array.isArray(parsed.team) &&
-        !(parsed.team.length === 4 && parsed.team[2]?.id === 'tm-3' && parsed.team[3]?.id === 'tm-4')
-          ? parsed.team
-          : DEFAULT_CMS_DATA.team;
-      const migratedTeam = rawTeam.map((tm) => {
-        if (tm.id === 'tm-2' && tm.image && (tm.image.includes('images.unsplash.com') || tm.image.includes('work-02-order-file-founder'))) {
-          return { ...tm, image: DEFAULT_CMS_DATA.team[1].image };
-        }
-        return tm;
-      });
+      const hasLegacyTeam =
+        !Array.isArray(parsed.team) ||
+        (parsed.team.length === 4 && parsed.team[2]?.id === 'tm-3' && parsed.team[3]?.id === 'tm-4') ||
+        parsed.team.some((tm) => (tm.name || '').toLowerCase() === 'rohit joshi');
+      const migratedTeam = hasLegacyTeam
+        ? JSON.parse(JSON.stringify(DEFAULT_CMS_DATA.team))
+        : parsed.team.map((tm) =>
+            tm.id === 'tm-2' && tm.image === 'assets/images/team/girija-srivastava.webp'
+              ? { ...tm, image: 'assets/images/team/girija-srivastava.webp?v=2' }
+              : tm
+          );
       return {
         settings: mergedSettings,
         metrics: parsed.metrics || DEFAULT_CMS_DATA.metrics,

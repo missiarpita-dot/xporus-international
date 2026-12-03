@@ -3,26 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Site Icons & Manifest -->
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/android-chrome-192x192.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
   <!-- Primary SEO Meta Tags -->
-  <title>Xporus International | Global Trade, Sourcing & Business Consultancy from India</title>
-  <meta name="title" content="Xporus International | Global Trade, Sourcing & Business Consultancy from India" />
-  <meta name="description" content="Experienced in Consult & Business Advice — Sourcing from India for the World. Your trusted partner for product sourcing, export-import services, quality assurance, and global supply chain management." />
-  <meta name="keywords" content="Xporus International, product sourcing India, Jodhpur furniture export, global trade consultancy, export import services, quality assurance inspection, supply chain management India" />
+  <title>Global Sourcing &amp; Exports from Jodhpur, India | Xporus International</title>
+  <meta name="title" content="Global Sourcing &amp; Exports from Jodhpur, India | Xporus International" />
+  <meta name="description" content="Jodhpur, Rajasthan, India-based global sourcing &amp; export consultancy. We supply furniture, lighting, textiles &amp; décor worldwide with 3-stage QA &amp; logistics." />
+  <meta name="keywords" content="Xporus International, sourcing agent Jodhpur Rajasthan, global product sourcing India, Jodhpur furniture export, buying house India, export import consultancy, 3-stage QA inspection India, B2B supply chain partner" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://xporusinternational.com/" />
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Xporus International" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://xporusinternational.com/" />
-  <meta property="og:title" content="Xporus International — Sourcing From India For The World" />
-  <meta property="og:description" content="Premier global trade partner specializing in strategic business consulting, custom product development, audited factory supply chains, and export excellence." />
-  <meta property="og:image" content="assets/images/xporus_logo.webp" />
+  <meta property="og:title" content="Xporus International — Global Product Sourcing &amp; Export Partner from Jodhpur, India" />
+  <meta property="og:description" content="Headquartered in Jodhpur, Rajasthan, India — connecting global buyers to 50+ audited factories for furniture, lighting, textiles, home décor, 3-stage QA &amp; door-to-door logistics." />
+  <meta property="og:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Xporus International — Sourcing From India For The World" />
-  <meta name="twitter:description" content="Premier global trade partner specializing in strategic business consulting, custom product development, audited factory supply chains, and export excellence." />
+  <meta name="twitter:title" content="Xporus International — Global Product Sourcing &amp; Export Partner from Jodhpur, India" />
+  <meta name="twitter:description" content="Headquartered in Jodhpur, Rajasthan, India — connecting global buyers to 50+ audited factories for furniture, lighting, textiles, home décor, 3-stage QA &amp; door-to-door logistics." />
+  <meta name="twitter:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
 
   <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,7 +80,7 @@
   </script>
 
   <!-- Custom Styles (3D Flip Cards, Glassmorphism, Micro-Interactions) -->
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -79,18 +91,23 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "LocalBusiness"],
         "@id": "https://xporusinternational.com/#organization",
         "name": "Xporus International",
         "url": "https://xporusinternational.com/",
         "logo": "https://xporusinternational.com/assets/images/xporus_logo.webp",
-        "description": "Global B2B trade consultancy, product sourcing, quality assurance, and export-import supply chain partner headquartered in Jodhpur, India.",
+        "image": "https://xporusinternational.com/assets/images/xporus_logo.webp",
+        "description": "Global B2B trade consultancy, product sourcing, 3-stage quality assurance, and export-import supply chain partner headquartered in Jodhpur, Rajasthan, India.",
         "foundingDate": "2014",
+        "telephone": "+91-86900-87873",
+        "email": "info@xporusinternational.com",
+        "areaServed": "Worldwide",
+        "sameAs": [
+          "https://www.linkedin.com/company/xporus-international/"
+        ],
         "founders": [
-          { "@type": "Person", "name": "Rohit Joshi" },
           { "@type": "Person", "name": "Swati Yadav" },
-          { "@type": "Person", "name": "Kshitij Vyas" },
-          { "@type": "Person", "name": "Girija Shrivastava" }
+          { "@type": "Person", "name": "Girija Srivastava" }
         ],
         "address": {
           "@type": "PostalAddress",
@@ -99,6 +116,14 @@
           "addressRegion": "Rajasthan",
           "postalCode": "342003",
           "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-86900-87873",
+          "email": "info@xporusinternational.com",
+          "contactType": "sales",
+          "areaServed": "Worldwide",
+          "availableLanguage": ["English", "Hindi"]
         }
       },
       {
@@ -121,7 +146,7 @@
   <header id="site-header" class="sticky top-0 z-50 bg-white/95 border-b border-slate-200/80 transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo (Uploaded Xporus International Logo) -->
-      <a href="#home" class="flex items-center gap-3 focus:outline-none group" aria-label="Xporus International Home">
+      <a href="./" class="flex items-center gap-3 focus:outline-none group" aria-label="Xporus International Home">
         <img
           src="assets/images/xporus_logo.webp"
           alt="Xporus International Logo"
@@ -133,11 +158,11 @@
 
       <!-- Center Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700" aria-label="Main Navigation">
-        <a href="#home" class="text-blue-600 font-semibold border-b-2 border-blue-600 py-1">Home</a>
-        <a href="about.html" class="hover:text-blue-600 transition-colors py-1">About Us</a>
-        <a href="services.html" class="hover:text-blue-600 transition-colors py-1">Services</a>
-        <a href="products.html" class="hover:text-blue-600 transition-colors py-1">Products</a>
-        <a href="contact.html" class="hover:text-blue-600 transition-colors py-1">Contact Us</a>
+        <a href="./" class="text-blue-600 font-semibold border-b-2 border-blue-600 py-1">Home</a>
+        <a href="about" class="hover:text-blue-600 transition-colors py-1">About Us</a>
+        <a href="services" class="hover:text-blue-600 transition-colors py-1">Services</a>
+        <a href="products" class="hover:text-blue-600 transition-colors py-1">Products</a>
+        <a href="contact" class="hover:text-blue-600 transition-colors py-1">Contact Us</a>
       </nav>
 
       <!-- Right Action Button (Get a Quote) -->
@@ -163,11 +188,11 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2">
-      <a href="#home" class="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">Home</a>
-      <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About Us</a>
-      <a href="services.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Services</a>
-      <a href="products.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Products</a>
-      <a href="contact.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact Us</a>
+      <a href="./" class="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">Home</a>
+      <a href="about" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About Us</a>
+      <a href="services" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Services</a>
+      <a href="products" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Products</a>
+      <a href="contact" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact Us</a>
       <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
         <button
           type="button"
@@ -208,14 +233,14 @@
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a
-                href="services.html"
+                href="services"
                 id="hero-primary-cta-text"
                 class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition-all"
               >
                 Explore Services
               </a>
               <a
-                href="contact.html"
+                href="contact"
                 id="hero-secondary-cta-text"
                 class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition-all"
               >
@@ -292,18 +317,70 @@
             <!-- Dynamically populated by main.js from XporusStore -->
           </div>
         </div>
+      </div>
 
-        <!-- Concise About Partner Statement (Medoc Style Value Prop) -->
-        <div class="mt-16 max-w-4xl mx-auto text-center space-y-4">
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-blue-50 text-blue-700">
-            YOUR TRUSTED SOURCING PARTNER
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-normal text-slate-900 font-heading">
-            Bridging Global Buyers with <span class="heading-accent">India’s Finest</span> Manufacturing Clusters
-          </h2>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            If you are looking to source high-quality products from India and South Asia with complete transparency, look no further. Headquartered in Jodhpur, <strong class="font-semibold text-slate-800">Xporus International</strong> combines strategic management consulting with on-ground merchandising, factory audits, and multimodal logistics across 50+ home, lifestyle, furniture, textile, and utility categories.
-          </p>
+      <!-- Concise About Partner Statement + Visual Showcase -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 lg:mt-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-gradient-to-br from-slate-50 via-white to-blue-50/40 rounded-3xl border border-slate-200/80 p-6 sm:p-10 lg:p-12 shadow-sm">
+          <!-- Left Visual Showcase -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-blue-100 shadow-lg bg-white">
+              <img
+                src="assets/images/xporus-global-partner.webp"
+                alt="Xporus International — Global Product Sourcing, Quality Assurance &amp; Multimodal Logistics from Jodhpur, India"
+                class="w-full h-auto block"
+                width="1024"
+                height="768"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Right Content -->
+          <div class="lg:col-span-6 space-y-5 text-left">
+            <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
+              YOUR TRUSTED SOURCING PARTNER
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-[34px] leading-snug font-normal text-slate-900 font-heading tracking-tight">
+              Bridging Global Buyers with <span class="heading-accent">India’s Finest</span> Manufacturing Clusters
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              If you are looking to source high-quality products from India and South Asia with complete transparency, look no further. Headquartered in Jodhpur, Rajasthan, <strong class="font-semibold text-slate-800">Xporus International</strong> combines strategic management consulting with on-ground merchandising, factory audits, and multimodal logistics across 50+ home, lifestyle, furniture, textile, and utility categories.
+            </p>
+
+            <!-- 3 Pillar Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="bg-white rounded-xl border border-slate-200/90 hover:border-blue-300 px-4 py-3.5 shadow-sm hover:shadow-md transition-all border-t-2 border-t-blue-600/80">
+                <p class="text-xs font-semibold text-slate-900">50+ Audited Factories</p>
+                <p class="text-[11px] leading-snug text-slate-500 mt-1">Verified Indian clusters</p>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200/90 hover:border-blue-300 px-4 py-3.5 shadow-sm hover:shadow-md transition-all border-t-2 border-t-blue-600/80">
+                <p class="text-xs font-semibold text-slate-900">3-Stage QA Audits</p>
+                <p class="text-[11px] leading-snug text-slate-500 mt-1">Pre, inline &amp; final checks</p>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200/90 hover:border-blue-300 px-4 py-3.5 shadow-sm hover:shadow-md transition-all border-t-2 border-t-blue-600/80">
+                <p class="text-xs font-semibold text-slate-900">Global Door Delivery</p>
+                <p class="text-[11px] leading-snug text-slate-500 mt-1">Sea &amp; air container cargo</p>
+              </div>
+            </div>
+
+            <!-- Action CTAs -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="about"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-600/20 transition-all"
+              >
+                <span>About Xporus</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="services"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+              >
+                <span>Explore Services</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -325,9 +402,33 @@
           </p>
         </div>
 
-        <!-- 6 Services 3x2 Grid -->
-        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 6 Services Horizontal Scrollable Carousel -->
+        <div
+          id="services-grid"
+          class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-3 px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           <!-- Dynamically populated by main.js -->
+        </div>
+
+        <!-- Services Scroll Navigation Controls -->
+        <div class="flex items-center justify-center gap-4 mt-6">
+          <button
+            id="services-prev-btn"
+            type="button"
+            aria-label="Previous Services"
+            class="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 flex items-center justify-center transition-all shadow-sm"
+          >
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <div id="services-scroll-dots" class="flex items-center justify-center gap-2"></div>
+          <button
+            id="services-next-btn"
+            type="button"
+            aria-label="Next Services"
+            class="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 flex items-center justify-center transition-all shadow-sm"
+          >
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
         </div>
       </div>
     </section>
@@ -357,7 +458,7 @@
         <!-- View All Products Button Redirecting to Products Page -->
         <div class="mt-10 text-center">
           <a
-            href="products.html"
+            href="products"
             class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5"
           >
             <span>Explore All Products</span>
@@ -523,13 +624,13 @@
         <div class="lg:col-span-2 space-y-3">
           <h3 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Quick Links</h3>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
-            <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
-            <li><a href="services.html" class="hover:text-white transition-colors">Services</a></li>
-            <li><a href="products.html" class="hover:text-white transition-colors">Product Categories</a></li>
+            <li><a href="./" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="services" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="products" class="hover:text-white transition-colors">Product Categories</a></li>
             <li><a href="#team" class="hover:text-white transition-colors">Leadership Team</a></li>
             <li><a href="#testimonials" class="hover:text-white transition-colors">Client Stories</a></li>
-            <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="contact" class="hover:text-white transition-colors">Contact Us</a></li>
           </ul>
         </div>
 
@@ -537,12 +638,12 @@
         <div class="lg:col-span-3 space-y-3">
           <h3 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Core Services</h3>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="services.html#service-1" class="hover:text-white transition-colors">Consultancy Service</a></li>
-            <li><a href="services.html#service-2" class="hover:text-white transition-colors">Business Advisory</a></li>
-            <li><a href="services.html#service-3" class="hover:text-white transition-colors">Export &amp; Import Services</a></li>
-            <li><a href="services.html#service-4" class="hover:text-white transition-colors">Market Research</a></li>
-            <li><a href="services.html#service-5" class="hover:text-white transition-colors">Quality Assurance</a></li>
-            <li><a href="services.html#service-6" class="hover:text-white transition-colors">Logistics Management</a></li>
+            <li><a href="services#consultancy-service-product-development" class="hover:text-white transition-colors">Consultancy Service</a></li>
+            <li><a href="services#business-advisory-compliance-audits" class="hover:text-white transition-colors">Business Advisory</a></li>
+            <li><a href="services#export-import-services-merchandising" class="hover:text-white transition-colors">Export &amp; Import Services</a></li>
+            <li><a href="services#market-research-analytics" class="hover:text-white transition-colors">Market Research</a></li>
+            <li><a href="services#quality-assurance-3-stage-inspections" class="hover:text-white transition-colors">Quality Assurance</a></li>
+            <li><a href="services#logistics-management-door-to-door" class="hover:text-white transition-colors">Logistics Management</a></li>
           </ul>
         </div>
 
@@ -581,7 +682,7 @@
               <i data-lucide="linkedin" class="w-4 h-4"></i>
             </a>
             <a
-              href="contact.html"
+              href="contact"
               aria-label="Email Xporus International"
               class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"
             >
@@ -592,11 +693,22 @@
       </div>
 
       <!-- Sub-Footer Copyright Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <p>© 2026 Xporus International. All rights reserved.</p>
+        <p class="text-slate-400">
+          Developed by
+          <a
+            href="https://rudrakshwebsolution.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-blue-400 hover:text-blue-300 font-medium transition-colors"
+          >
+            Rudraksh Web Solution
+          </a>
+        </p>
         <div class="flex items-center gap-6">
-          <a href="contact.html" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="contact.html" class="hover:text-white transition-colors">Terms of Use</a>
+          <a href="privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="terms-of-use" class="hover:text-white transition-colors">Terms of Use</a>
         </div>
       </div>
     </div>
@@ -785,7 +897,7 @@
   </div>
 
   <!-- Shared CMS Data Store & Frontend Controller -->
-  <script src="assets/js/store.js?v=20261129i"></script>
-  <script src="assets/js/main.js?v=20261129i"></script>
+  <script src="assets/js/store.js?v=20261203ff"></script>
+  <script src="assets/js/main.js?v=20261203ff"></script>
 </body>
 </html>

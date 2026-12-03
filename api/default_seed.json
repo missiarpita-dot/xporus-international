@@ -762,21 +762,21 @@
   "team": [
     {
       "id": "tm-1",
-      "name": "Rohit Joshi",
-      "role": "Co-Founder",
-      "badge": "Executive",
-      "specialty": "Global Strategy & Business Consultancy",
-      "bio": "Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.",
-      "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "tm-2",
       "name": "Swati Yadav",
       "role": "Co-Founder",
       "badge": "Executive",
       "specialty": "Supply Chain, Quality & Operations Excellence",
       "bio": "Leads vendor onboarding, 3-stage quality assurance inspections, and end-to-end production scheduling across 50+ partner factories in India.",
-      "image": "assets/images/work/work-02-order-file-founder.webp"
+      "image": "assets/images/work/work-01-sofa-warehouse.webp"
+    },
+    {
+      "id": "tm-2",
+      "name": "Girija Srivastava",
+      "role": "Co-Founder",
+      "badge": "Executive",
+      "specialty": "Global Strategy & Business Consultancy",
+      "bio": "Spearheads international market expansion, corporate advisory, and strategic retail partnerships across North America, the UK, and Europe.",
+      "image": "assets/images/team/girija-srivastava.webp"
     }
   ],
   "testimonials": [

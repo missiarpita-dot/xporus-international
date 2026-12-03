@@ -235,6 +235,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function slugifyService(title) {
+    return String(title || '')
+      .toLowerCase()
+      .replace(/&amp;/g, 'and')
+      .replace(/&/g, ' ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   /* ==========================================================================
      3. Render 6 Core Services Grid (3x2 Layout — Pro Max Indexed Cards)
      ========================================================================== */
@@ -245,9 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = cmsData.services
       .map((srv, idx) => {
         const num = String(idx + 1).padStart(2, '0');
+        const srvSlug = slugifyService(srv.title) || `service-${idx + 1}`;
         const deliverables = Array.isArray(srv.deliverables) ? srv.deliverables.slice(0, 2) : [];
         return `
-      <div class="service-card bg-white rounded-2xl border border-slate-200/90 p-7 flex flex-col justify-between group">
+      <div class="service-card shrink-0 snap-start w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white rounded-2xl border border-blue-600/35 p-7 flex flex-col justify-between group">
+        <span aria-hidden="true" class="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-blue-600 to-blue-400"></span>
         <div>
           <div class="flex items-center justify-between mb-5">
             <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200 shadow-sm">
@@ -259,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <h3 class="text-xl font-bold text-slate-900 font-heading mb-2.5 group-hover:text-blue-600 transition-colors">
-            <a href="services.html#service-${idx + 1}" class="hover:underline">${escapeHtml(srv.title)}</a>
+            <a href="services#${srvSlug}" class="hover:underline">${escapeHtml(srv.title)}</a>
           </h3>
           <p class="text-slate-600 text-sm leading-relaxed mb-4">
             ${escapeHtml(srv.shortDesc)}
@@ -283,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between">
           <a
-            href="services.html#service-${idx + 1}"
+            href="services#${srvSlug}"
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
           >
             <span>Learn More</span>
@@ -316,6 +327,67 @@ document.addEventListener('DOMContentLoaded', () => {
         openQuoteModal(btn.getAttribute('data-inquire-interest'));
       });
     });
+
+    // Horizontal Scroll Controls & Pagination Dots
+    const prevBtn = document.getElementById('services-prev-btn');
+    const nextBtn = document.getElementById('services-next-btn');
+    const dotsWrap = document.getElementById('services-scroll-dots');
+
+    const getStep = () => {
+      const card = container.querySelector('.service-card');
+      return card ? card.getBoundingClientRect().width + 24 : 360;
+    };
+
+    if (prevBtn) {
+      prevBtn.onclick = () => {
+        if (container.scrollLeft <= 10) {
+          container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+        } else {
+          container.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        }
+      };
+    }
+
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 10) {
+          container.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          container.scrollBy({ left: getStep(), behavior: 'smooth' });
+        }
+      };
+    }
+
+    if (dotsWrap) {
+      const totalCards = cmsData.services.length;
+      dotsWrap.innerHTML = Array.from({ length: totalCards })
+        .map(
+          (_, i) =>
+            `<button type="button" data-srv-dot="${i}" aria-label="Go to service ${i + 1}" class="h-2 rounded-full transition-all ${
+              i === 0 ? 'w-6 bg-blue-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+            }"></button>`
+        )
+        .join('');
+
+      dotsWrap.querySelectorAll('[data-srv-dot]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.getAttribute('data-srv-dot'));
+          container.scrollTo({ left: idx * getStep(), behavior: 'smooth' });
+        });
+      });
+
+      const syncDots = () => {
+        const step = getStep();
+        const activeIdx = step > 0 ? Math.min(totalCards - 1, Math.round(container.scrollLeft / step)) : 0;
+        dotsWrap.querySelectorAll('[data-srv-dot]').forEach((dot, i) => {
+          dot.className = `h-2 rounded-full transition-all ${
+            i === activeIdx ? 'w-6 bg-blue-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+          }`;
+        });
+      };
+
+      container.addEventListener('scroll', syncDots, { passive: true });
+    }
   }
 
   /* ==========================================================================
@@ -349,36 +421,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const num = String(idx + 1).padStart(2, '0');
         const isEvenRow = idx % 2 === 1; // 0-based: idx 0 is row 1 (image left), idx 1 is row 2 (image right)
         const imgUrl = srv.image || defaultServiceImages[idx % defaultServiceImages.length];
-        const deliverables = Array.isArray(srv.deliverables) ? srv.deliverables : [];
+        const deliverables = Array.isArray(srv.deliverables) ? srv.deliverables.slice(0, 2) : [];
         const fullParagraph = srv.fullDesc || srv.shortDesc || '';
 
         const imageCol = `
-          <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden ${
+          <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden ${
             isEvenRow ? 'order-1 lg:order-2' : ''
           }">
             <img
               src="${escapeHtml(imgUrl)}"
               alt="${num}. ${escapeHtml(srv.title)} — Xporus International"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover object-[50%_25%] block"
               loading="lazy"
             />
           </div>
         `;
 
         const contentCol = `
-          <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 ${
+          <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4 ${
             isEvenRow ? 'order-2 lg:order-1' : ''
           }">
             <div class="flex items-center gap-3">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                 ${num}
               </span>
-              <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+              <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                 ${escapeHtml(srv.title)}
               </h2>
             </div>
 
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
               ${escapeHtml(fullParagraph)}
             </p>
 
@@ -403,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : ''
             }
 
-            <div class="pt-2">
+            <div class="pt-2 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 data-srv-quote="Service: ${escapeHtml(srv.title)}"
@@ -412,17 +484,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span>Request Service Quote</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
+              <a
+                href="contact"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+              >
+                <span>Contact Us</span>
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </a>
             </div>
           </div>
         `;
 
+        const srvSlug = slugifyService(srv.title) || `service-${idx + 1}`;
         return `
-          <article id="service-${idx + 1}" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
+          <article id="${srvSlug}" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
             ${isEvenRow ? contentCol + imageCol : imageCol + contentCol}
           </article>
         `;
       })
       .join('');
+
+    if (window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    }
 
     container.querySelectorAll('.srv-page-quote-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -435,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
      3C. Dynamically Sync Footer "Core Services" Links Across All Pages
      ========================================================================== */
   function renderFooterServicesLinks() {
-    const firstSrvLink = document.querySelector('footer ul a[href^="services.html#service-"]');
+    const firstSrvLink = document.querySelector('footer ul a[href^="services#"]');
     if (!firstSrvLink) return;
     const ul = firstSrvLink.closest('ul');
     if (!ul) return;
@@ -444,7 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .map(
         (srv, idx) => `
         <li>
-          <a href="services.html#service-${idx + 1}" class="hover:text-white transition-colors">
+          <a href="services#${slugifyService(srv.title) || `service-${idx + 1}`}" class="hover:text-white transition-colors">
             ${escapeHtml(srv.title)}
           </a>
         </li>
@@ -586,8 +673,8 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
 
               <a
-                href="products.html#cat-${escapeHtml(anchorKey)}"
-                data-target-url="products.html#cat-${escapeHtml(anchorKey)}"
+                href="products#cat-${escapeHtml(anchorKey)}"
+                data-target-url="products#cat-${escapeHtml(anchorKey)}"
                 class="cat-explore-link relative z-30 w-full mt-3 py-2 px-3 rounded-lg bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <span>Explore Products</span>
@@ -1038,7 +1125,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (window.lucide) window.lucide.createIcons();
 
-    // Smart hash scroll when redirected from Homepage category card (e.g. products.html#cat-lighting)
+    // Smart hash scroll when redirected from Homepage category card (e.g. products#cat-lighting)
     if (window.location.hash && window.location.hash.startsWith('#cat-')) {
       const targetEl = document.querySelector(window.location.hash);
       if (targetEl && !targetEl.hasAttribute('data-scrolled')) {
@@ -1122,9 +1209,9 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = (cmsData.team || [])
       .map(
         (member) => `
-      <div class="team-card bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
+      <div class="team-card bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between text-center sm:text-left group">
         <div>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-6 pb-6 mb-5 border-b border-slate-100">
+          <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 mb-5 border-b border-slate-100">
             <img
               src="${escapeHtml(member.image)}"
               alt="${escapeHtml(member.name)} — ${escapeHtml(member.role)} at Xporus International"
@@ -1134,7 +1221,7 @@ document.addEventListener('DOMContentLoaded', () => {
               height="176"
             />
             <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-2">
                 <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 border border-blue-100">
                   ${escapeHtml(member.role)}
                 </span>

@@ -3,13 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Site Icons & Manifest -->
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/android-chrome-192x192.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
   <!-- Primary SEO Meta Tags -->
-  <title>Our Core Services | Xporus International — 360º Global Sourcing, QA & Supply Chain</title>
-  <meta name="title" content="Our Core Services | Xporus International — 360º Global Sourcing, QA & Supply Chain" />
-  <meta name="description" content="Explore Xporus International's 6 core services: Consultancy & Product Development, Business Advisory & Compliance Audits, Export-Import & Merchandising, Market Research, 3-Stage Quality Assurance, and Door-to-Door Logistics." />
+  <title>Global Sourcing, QA &amp; Export Services, India | Xporus International</title>
+  <meta name="title" content="Global Sourcing, QA &amp; Export Services, India | Xporus International" />
+  <meta name="description" content="End-to-end global sourcing services from Jodhpur, Rajasthan, India: product development, factory compliance audits, merchandising, 3-stage QA &amp; door-to-door logistics." />
+  <meta name="keywords" content="global sourcing services India, quality assurance inspection Jodhpur, export import merchandising Rajasthan, compliance audits India, container logistics Jodhpur" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://xporusinternational.com/services.html" />
+  <link rel="canonical" href="https://xporusinternational.com/services" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Xporus International" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://xporusinternational.com/services" />
+  <meta property="og:title" content="Our Core Services | Xporus International — Jodhpur, Rajasthan, India" />
+  <meta property="og:description" content="360º global sourcing, factory audits, 3-stage QA inspections, merchandising &amp; door-to-door export logistics from Jodhpur, India to buyers worldwide." />
+  <meta property="og:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Core Services | Xporus International — Jodhpur, Rajasthan, India" />
+  <meta name="twitter:description" content="360º global sourcing, factory audits, 3-stage QA inspections, merchandising &amp; door-to-door export logistics from Jodhpur, India to buyers worldwide." />
+  <meta name="twitter:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
 
   <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,10 +80,32 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://xporusinternational.com/services",
+        "name": "Global Sourcing, QA & Export Services, India | Xporus International",
+        "about": { "@id": "https://xporusinternational.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xporusinternational.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://xporusinternational.com/services" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -69,7 +116,7 @@
   <header id="site-header" class="sticky top-0 z-50 bg-white/95 border-b border-slate-200/80 transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-3 focus:outline-none group" aria-label="Xporus International Home">
+      <a href="./" class="flex items-center gap-3 focus:outline-none group" aria-label="Xporus International Home">
         <img
           src="assets/images/xporus_logo.webp"
           alt="Xporus International Logo"
@@ -81,11 +128,11 @@
 
       <!-- Center Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700" aria-label="Main Navigation">
-        <a href="index.html#home" class="hover:text-blue-600 transition-colors py-1">Home</a>
-        <a href="about.html" class="hover:text-blue-600 transition-colors py-1">About Us</a>
-        <a href="services.html" class="text-blue-600 font-semibold border-b-2 border-blue-600 py-1">Services</a>
-        <a href="products.html" class="hover:text-blue-600 transition-colors py-1">Products</a>
-        <a href="contact.html" class="hover:text-blue-600 transition-colors py-1">Contact Us</a>
+        <a href="./" class="hover:text-blue-600 transition-colors py-1">Home</a>
+        <a href="about" class="hover:text-blue-600 transition-colors py-1">About Us</a>
+        <a href="services" class="text-blue-600 font-semibold border-b-2 border-blue-600 py-1">Services</a>
+        <a href="products" class="hover:text-blue-600 transition-colors py-1">Products</a>
+        <a href="contact" class="hover:text-blue-600 transition-colors py-1">Contact Us</a>
       </nav>
 
       <!-- Right Action Button -->
@@ -111,11 +158,11 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2">
-      <a href="index.html#home" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Home</a>
-      <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About Us</a>
-      <a href="services.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">Services</a>
-      <a href="products.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Products</a>
-      <a href="contact.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact Us</a>
+      <a href="./" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="about" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About Us</a>
+      <a href="services" class="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">Services</a>
+      <a href="products" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Products</a>
+      <a href="contact" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact Us</a>
       <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
         <button
           type="button"
@@ -153,33 +200,33 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           id="services-page-list"
-          class="border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm divide-y divide-slate-200/90 bg-white"
+          class="border border-slate-200/90 shadow-sm divide-y divide-slate-200/90 bg-white"
         >
 
           <!-- ================================================================
                SERVICE 01: CONSULTANCY SERVICE & PRODUCT DEVELOPMENT
                (Image Left | Detailed Content Right)
                ================================================================ -->
-          <article id="service-1" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
-            <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden">
+          <article id="consultancy-service-product-development" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
+            <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden">
               <img
                 src="assets/images/work/work-14-resin-table-sampling.webp"
                 alt="01. Consultancy Service & Product Development — Xporus International"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-[50%_25%] block"
                 loading="lazy"
               />
             </div>
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
+            <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                   01
                 </span>
-                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                   Consultancy Service &amp; Product Development
                 </h2>
               </div>
 
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 We provide strategic business advice, sourcing roadmaps, and supplier portfolio optimization across 50+ factories in India. Through our dedicated <strong class="font-semibold text-slate-800">Design &amp; Development</strong> team, we also provide complete end-to-end support to move your chosen product concepts from initial design sketches and material sampling into full container-scale production.
               </p>
 
@@ -194,15 +241,9 @@
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   Design &amp; Full Development
                 </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Supplier Portfolio Optimization
-                </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Cost-Benefit Restructuring
-                </span>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-interest="Service: Consultancy Service"
@@ -211,6 +252,13 @@
                   <span>Request Service Quote</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
+                <a
+                  href="contact"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Contact Us</span>
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
               </div>
             </div>
           </article>
@@ -219,18 +267,18 @@
                SERVICE 02: BUSINESS ADVISORY & COMPLIANCE AUDITS
                (Detailed Content Left | Image Right)
                ================================================================ -->
-          <article id="service-2" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 order-2 lg:order-1">
+          <article id="business-advisory-compliance-audits" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
+            <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4 order-2 lg:order-1">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                   02
                 </span>
-                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                   Business Advisory &amp; Compliance Audits
                 </h2>
               </div>
 
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 Our advisory practice delivers financial forecasting, risk management, and operational efficiency for international buyers. Under <strong class="font-semibold text-slate-800">Compliance Audits</strong>, we promote global standards for social accountability and environmental practices in India—working alongside the Government of India and its member bodies to help exporters achieve certification in <strong class="font-semibold text-slate-800">Global Best Practices (GBP)</strong>.
               </p>
 
@@ -245,15 +293,9 @@
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   Social &amp; Environmental Audits
                 </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Financial &amp; Margin Forecasting
-                </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Supply Chain Risk Mitigation
-                </span>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-interest="Service: Business Advisory"
@@ -262,13 +304,20 @@
                   <span>Request Service Quote</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
+                <a
+                  href="contact"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Contact Us</span>
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
               </div>
             </div>
-            <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden order-1 lg:order-2">
+            <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden order-1 lg:order-2">
               <img
                 src="assets/images/work/work-13-raw-wood-stage-check.webp"
                 alt="02. Business Advisory & Factory Compliance Audits — Xporus International"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-[50%_25%] block"
                 loading="lazy"
               />
             </div>
@@ -278,26 +327,26 @@
                SERVICE 03: EXPORT & IMPORT SERVICES & MERCHANDISING
                (Image Left | Detailed Content Right)
                ================================================================ -->
-          <article id="service-3" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
-            <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden">
+          <article id="export-import-services-merchandising" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
+            <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden">
               <img
                 src="assets/images/work/work-05-european-buyer-visit.webp"
                 alt="03. Export & Import Services & Merchandising — Xporus International"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-[50%_25%] block"
                 loading="lazy"
               />
             </div>
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
+            <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                   03
                 </span>
-                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                   Export &amp; Import Services &amp; Merchandising
                 </h2>
               </div>
 
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 Our merchandisers source products to your exact specifications. Every project is assigned a <strong class="font-semibold text-slate-800">dedicated two-member team</strong> to maintain continuous communication and follow-ups between buyers and factories. Combined with proactive <strong class="font-semibold text-slate-800">Order Management</strong>, we provide regular updates throughout the entire production process along with customs clearance and trade compliance.
               </p>
 
@@ -312,12 +361,9 @@
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   Live Order Management Updates
                 </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Customs &amp; Export Documentation
-                </span>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-interest="Service: Export & Import Services"
@@ -326,6 +372,13 @@
                   <span>Request Service Quote</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
+                <a
+                  href="contact"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Contact Us</span>
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
               </div>
             </div>
           </article>
@@ -334,18 +387,18 @@
                SERVICE 04: MARKET RESEARCH & ANALYTICS
                (Detailed Content Left | Image Right)
                ================================================================ -->
-          <article id="service-4" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 order-2 lg:order-1">
+          <article id="market-research-analytics" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
+            <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4 order-2 lg:order-1">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                   04
                 </span>
-                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                   Market Research &amp; Analytics
                 </h2>
               </div>
 
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 Deep-dive target market analysis, competitor price benchmarking, and global consumer trend forecasting. Operating across <strong class="font-semibold text-slate-800">4 regional offices in key Indian production cities</strong>, our specialists map raw material availability, artisanal craft clusters, and factory capabilities to keep your seasonal collections ahead of market demand.
               </p>
 
@@ -360,12 +413,9 @@
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   Artisanal &amp; Material Cluster Mapping
                 </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Seasonal Consumer Trend Reports
-                </span>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-interest="Service: Market Research"
@@ -374,13 +424,20 @@
                   <span>Request Service Quote</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
+                <a
+                  href="contact"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Contact Us</span>
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
               </div>
             </div>
-            <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden order-1 lg:order-2">
+            <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden order-1 lg:order-2">
               <img
                 src="assets/images/work/work-03-ihgf-delhi-fair.webp"
                 alt="04. Market Research & Trend Analytics — Xporus International"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-[50%_25%] block"
                 loading="lazy"
               />
             </div>
@@ -390,26 +447,26 @@
                SERVICE 05: QUALITY ASSURANCE (3-STAGE INSPECTIONS)
                (Image Left | Detailed Content Right)
                ================================================================ -->
-          <article id="service-5" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
-            <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden">
+          <article id="quality-assurance-3-stage-inspections" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
+            <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden">
               <img
                 src="assets/images/work/work-09-parquet-table-measurement.webp"
                 alt="05. Quality Assurance 3-Stage Inspections — Xporus International"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-[50%_25%] block"
                 loading="lazy"
               />
             </div>
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
+            <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                   05
                 </span>
-                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                   Quality Assurance (3-Stage Inspections)
                 </h2>
               </div>
 
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 Our QA team averages over <strong class="font-semibold text-slate-800">10 years of trade experience</strong>. We establish pre-production checklists with factory supervisory teams and conduct a <strong class="font-semibold text-slate-800">minimum of three inspection stages</strong> (Pre-Production, Inline, and Pre-Shipment) for all shipments. Our expertise includes production planning, forecasting, vendor evaluation, and social compliance and packaging audits.
               </p>
 
@@ -424,12 +481,9 @@
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   Pre-Production Checklists
                 </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Vendor Evaluation &amp; Packaging Audits
-                </span>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-interest="Service: Quality Assurance"
@@ -438,6 +492,13 @@
                   <span>Request Service Quote</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
+                <a
+                  href="contact"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Contact Us</span>
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
               </div>
             </div>
           </article>
@@ -446,18 +507,18 @@
                SERVICE 06: LOGISTICS MANAGEMENT (DOOR-TO-DOOR)
                (Detailed Content Left | Image Right)
                ================================================================ -->
-          <article id="service-6" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24">
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 order-2 lg:order-1">
+          <article id="logistics-management-door-to-door" class="grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24 lg:h-[390px] overflow-hidden">
+            <div class="lg:col-span-8 lg:h-[390px] p-8 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-center space-y-4 order-2 lg:order-1">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 tabular-nums shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700 tabular-nums shrink-0">
                   06
                 </span>
-                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 font-heading tracking-tight">
                   Logistics Management (Door-to-Door)
                 </h2>
               </div>
 
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 We handle consolidation planning, export documentation, and real-time cargo tracking through to final delivery. Backed by a production capacity exceeding <strong class="font-semibold text-slate-800">100+ containers per month</strong> across 50+ factories, we operate as a <strong class="font-semibold text-slate-800">vertically integrated company</strong> managing the complete process from factory shipping to final door delivery.
               </p>
 
@@ -472,12 +533,9 @@
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   Documentation &amp; Cargo Tracking
                 </span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  Vertically Integrated Door Delivery
-                </span>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-interest="Service: Logistics Management"
@@ -486,13 +544,20 @@
                   <span>Request Service Quote</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
+                <a
+                  href="contact"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Contact Us</span>
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
               </div>
             </div>
-            <div class="lg:col-span-6 bg-slate-100 min-h-[280px] sm:min-h-[340px] relative overflow-hidden order-1 lg:order-2">
+            <div class="lg:col-span-4 bg-slate-100 h-64 sm:h-72 lg:h-[390px] min-h-0 relative overflow-hidden order-1 lg:order-2">
               <img
                 src="assets/images/work/work-12-container-loading-supervision.webp"
                 alt="06. Vertically Integrated Container Logistics — Xporus International"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-[50%_25%] block"
                 loading="lazy"
               />
             </div>
@@ -584,7 +649,7 @@
               <span>Request a Quote</span>
             </button>
             <a
-              href="contact.html"
+              href="contact"
               class="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-500 text-xs sm:text-sm font-medium transition-all"
             >
               <span>Contact Our Team</span>
@@ -635,13 +700,13 @@
         <div class="lg:col-span-2 space-y-3">
           <h3 class="text-sm font-semibold text-white uppercase tracking-wider font-heading">Quick Links</h3>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="index.html#home" class="hover:text-white transition-colors">Home</a></li>
-            <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
-            <li><a href="services.html" class="text-white font-medium transition-colors">Services</a></li>
-            <li><a href="products.html" class="hover:text-white transition-colors">Product Categories</a></li>
-            <li><a href="index.html#team" class="hover:text-white transition-colors">Leadership Team</a></li>
-            <li><a href="index.html#testimonials" class="hover:text-white transition-colors">Client Stories</a></li>
-            <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="./" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="services" class="text-white font-medium transition-colors">Services</a></li>
+            <li><a href="products" class="hover:text-white transition-colors">Product Categories</a></li>
+            <li><a href="./#team" class="hover:text-white transition-colors">Leadership Team</a></li>
+            <li><a href="./#testimonials" class="hover:text-white transition-colors">Client Stories</a></li>
+            <li><a href="contact" class="hover:text-white transition-colors">Contact Us</a></li>
           </ul>
         </div>
 
@@ -649,12 +714,12 @@
         <div class="lg:col-span-3 space-y-3">
           <h3 class="text-sm font-semibold text-white uppercase tracking-wider font-heading">Core Services</h3>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="services.html#service-1" class="hover:text-white transition-colors">Consultancy Service</a></li>
-            <li><a href="services.html#service-2" class="hover:text-white transition-colors">Business Advisory</a></li>
-            <li><a href="services.html#service-3" class="hover:text-white transition-colors">Export &amp; Import Services</a></li>
-            <li><a href="services.html#service-4" class="hover:text-white transition-colors">Market Research</a></li>
-            <li><a href="services.html#service-5" class="hover:text-white transition-colors">Quality Assurance</a></li>
-            <li><a href="services.html#service-6" class="hover:text-white transition-colors">Logistics Management</a></li>
+            <li><a href="services#consultancy-service-product-development" class="hover:text-white transition-colors">Consultancy Service</a></li>
+            <li><a href="services#business-advisory-compliance-audits" class="hover:text-white transition-colors">Business Advisory</a></li>
+            <li><a href="services#export-import-services-merchandising" class="hover:text-white transition-colors">Export &amp; Import Services</a></li>
+            <li><a href="services#market-research-analytics" class="hover:text-white transition-colors">Market Research</a></li>
+            <li><a href="services#quality-assurance-3-stage-inspections" class="hover:text-white transition-colors">Quality Assurance</a></li>
+            <li><a href="services#logistics-management-door-to-door" class="hover:text-white transition-colors">Logistics Management</a></li>
           </ul>
         </div>
 
@@ -693,7 +758,7 @@
               <i data-lucide="linkedin" class="w-4 h-4"></i>
             </a>
             <a
-              href="contact.html"
+              href="contact"
               aria-label="Email Xporus International"
               class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"
             >
@@ -704,11 +769,22 @@
       </div>
 
       <!-- Sub-Footer Copyright Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <p>© 2026 Xporus International. All rights reserved.</p>
+        <p class="text-slate-400">
+          Developed by
+          <a
+            href="https://rudrakshwebsolution.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-blue-400 hover:text-blue-300 font-medium transition-colors"
+          >
+            Rudraksh Web Solution
+          </a>
+        </p>
         <div class="flex items-center gap-6">
-          <a href="contact.html" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="contact.html" class="hover:text-white transition-colors">Terms of Use</a>
+          <a href="privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="terms-of-use" class="hover:text-white transition-colors">Terms of Use</a>
         </div>
       </div>
     </div>
@@ -834,7 +910,7 @@
   </div>
 
   <!-- Shared CMS Data Store & Frontend Controller -->
-  <script src="assets/js/store.js?v=20261129"></script>
-  <script src="assets/js/main.js?v=20261129"></script>
+  <script src="assets/js/store.js?v=20261203f"></script>
+  <script src="assets/js/main.js?v=20261203f"></script>
 </body>
 </html>
