@@ -2,7 +2,7 @@
    Xporus International — UI/UX Pro Max Design System & 3D Flip-Card Styles
    Archetype: Swiss Corporate Minimalism + Atmospheric Glassmorphism
    Brand Palette: Sapphire Blue (#2563EB), Cobalt (#1D4ED8), Midnight (#0B132B)
-   Typography: Montserrat (Headings & Body)
+   Typography: Inter (Body & UI) + Montserrat (Headings)
    ========================================================================== */
 
 :root {
@@ -18,40 +18,37 @@
 
 html, body {
   scroll-behavior: smooth;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
   font-weight: 400;
   color: var(--text-obsidian);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Indel Money Style Typography Hierarchy:
-   - Main Headings (h1, h2): Clean Regular (400) with SemiBold (600) accent highlights
-   - Subheadings & Card Titles (h3, h4): Crisp SemiBold (600)
-   - Body Copy (p, li): Clean Regular (400) with comfortable line height
-   - Kickers / Buttons / Nav: Medium (500) */
+/* Clean Readable Typography Hierarchy:
+   - Main Headings (h1, h2): Montserrat SemiBold (600) with Bold (700) accent highlights
+   - Subheadings & Card Titles (h3, h4): Montserrat SemiBold (600)
+   - Body Copy (p, li): Inter Regular (400) with comfortable line height */
 h1, h2 {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 400 !important;
+  font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
 h1 .heading-accent,
 h2 .heading-accent {
-  font-weight: 600 !important;
+  font-weight: 700;
   color: var(--brand-primary);
 }
 
 h3, h4, h5, h6 {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600 !important;
+  font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 p, li, dd, blockquote, input, textarea, select {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 400 !important;
-  line-height: 1.68;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.7;
 }
 
 .tabular-nums {

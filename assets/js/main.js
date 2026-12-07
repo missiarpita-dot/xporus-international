@@ -194,20 +194,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initMetricsCounterObserver() {
     const grid = document.getElementById('metrics-grid');
-    if (!grid || !('IntersectionObserver' in window)) return;
+    const trigger = document.getElementById('metrics-slide-trigger') || grid;
+    const slideBar = document.getElementById('metrics-slide-bar');
+    if (!trigger) return;
+
+    function revealMetricsBar() {
+      if (slideBar) {
+        slideBar.classList.remove('translate-x-full', 'opacity-0');
+        slideBar.classList.add('translate-x-0', 'opacity-100');
+      }
+      if (!metricsAnimated) {
+        metricsAnimated = true;
+        animateMetricCounters();
+      }
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      revealMetricsBar();
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !metricsAnimated) {
-            metricsAnimated = true;
-            animateMetricCounters();
+          if (entry.isIntersecting) {
+            revealMetricsBar();
+            observer.disconnect();
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.15 }
     );
-    observer.observe(grid);
+    observer.observe(trigger);
   }
 
   function animateMetricCounters() {
@@ -217,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!match) return;
       const targetNum = parseInt(match[1], 10);
       const suffix = match[2] || '';
-      const duration = 1100;
+      const duration = 2200;
       const startTime = performance.now();
 
       function tick(now) {

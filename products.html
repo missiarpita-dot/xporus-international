@@ -10,7 +10,6 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/android-chrome-192x192.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#2563eb" />
 
   <!-- Primary SEO Meta Tags -->
@@ -45,11 +44,11 @@
   <meta name="twitter:description" content="Explore handcrafted furniture, lighting, organic textiles, kitchenware &amp; décor sourced from 50+ audited factories in Jodhpur &amp; across India for global buyers." />
   <meta name="twitter:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
 
-  <!-- Google Fonts: Montserrat (Indel Money Clean Corporate Hierarchy: 400 Regular / 500 Medium / 600 SemiBold) -->
+  <!-- Google Fonts: Inter & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -60,8 +59,8 @@
       theme: {
         extend: {
           fontFamily: {
-            heading: ['"Montserrat"', 'sans-serif'],
-            sans: ['"Montserrat"', 'sans-serif']
+            heading: ['"Montserrat"', 'Inter', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           colors: {
             brand: {
@@ -175,16 +174,25 @@
     <!-- ======================================================================
          2. PAGE HERO BANNER (Exact Match to About Us & Services Header Area)
          ====================================================================== -->
-    <section class="hero-gradient py-14 lg:py-20 border-b border-slate-200/70">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-xs font-medium uppercase tracking-wider text-blue-700">
+    <section class="relative overflow-hidden py-14 lg:py-20 border-b border-slate-200/70 bg-white">
+      <div
+        class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style="background-image: url('assets/images/contact-hero-bg.jpg'); filter: contrast(1.12) saturate(1.12);"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-white/45 via-white/30 to-white/15"
+        aria-hidden="true"
+      ></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/95 border border-blue-200/80 text-xs font-medium uppercase tracking-wider text-blue-700 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-blue-600"></span>
           COMPLETE EXPORT PRODUCT CATALOG
         </span>
-        <h1 class="text-3xl sm:text-5xl font-normal text-slate-900 font-heading tracking-tight">
+        <h1 class="text-3xl sm:text-5xl font-semibold text-slate-900 font-heading tracking-tight drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]">
           Explore All Our <span class="heading-accent">Products</span>
         </h1>
-        <p class="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto">
+        <p class="text-slate-800 text-sm sm:text-base max-w-3xl mx-auto font-medium drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]">
           Discover our complete range of export-ready individual products crafted across 50+ partner factories in India — complete with material specifications, dimensions, origin clusters, and direct RFQ options.
         </p>
       </div>
@@ -193,7 +201,7 @@
     <!-- ======================================================================
          3. ALL INDIVIDUAL PRODUCTS SHOWCASE (Single Page Unified Catalog)
          ====================================================================== -->
-    <section id="all-products-catalog" class="py-14 lg:py-20 bg-slate-50/60">
+    <section id="all-products-catalog" class="py-7 lg:py-10 bg-slate-50/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Filter Pills + Instant Product Search + Counter Bar -->
@@ -319,7 +327,7 @@
     <!-- ======================================================================
          4. OUR END-TO-END SOURCING & PRODUCTION WORKFLOW (#091128)
          ====================================================================== -->
-    <section class="py-16 lg:py-20 bg-[#091128] text-white">
+    <section class="py-8 lg:py-10 bg-[#091128] text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
           <h2 class="text-2xl sm:text-3xl font-normal text-white font-heading" style="color: #FFFFFF !important;">
@@ -378,7 +386,7 @@
     <!-- ======================================================================
          5. BOTTOM CALL-TO-ACTION BANNER (White Outer Section + Ice-Blue Card)
          ====================================================================== -->
-    <section class="py-14 lg:py-16 bg-white">
+    <section class="py-7 lg:py-8 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-[#E8F1FC] border border-[#C8DCF4] rounded-2xl p-8 sm:p-10 text-center space-y-4">
           <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 font-heading">

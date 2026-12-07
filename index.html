@@ -10,7 +10,6 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/android-chrome-192x192.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#2563eb" />
 
   <!-- Primary SEO Meta Tags -->
@@ -36,10 +35,10 @@
   <meta name="twitter:description" content="Headquartered in Jodhpur, Rajasthan, India — connecting global buyers to 50+ audited factories for furniture, lighting, textiles, home décor, 3-stage QA &amp; door-to-door logistics." />
   <meta name="twitter:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
 
-  <!-- Google Fonts: Montserrat -->
+  <!-- Google Fonts: Inter & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -48,19 +47,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Montserrat', 'sans-serif'],
-            heading: ['Montserrat', 'sans-serif']
-          },
-          fontWeight: {
-            thin: '300',
-            extralight: '300',
-            light: '300',
-            normal: '400',
-            medium: '500',
-            semibold: '600',
-            bold: '600',
-            extrabold: '600',
-            black: '600'
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            heading: ['Montserrat', 'Inter', 'sans-serif']
           },
           colors: {
             brand: {
@@ -310,10 +298,21 @@
     <!-- ======================================================================
          3. FLOATING IMPACT METRICS BAR & ABOUT OVERVIEW
          ====================================================================== -->
-    <section id="about" class="relative z-20 -mt-12 pb-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/80 p-4 sm:p-6">
-          <div id="metrics-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <section id="about" class="relative z-20 -mt-12 pb-8 overflow-x-clip">
+      <div id="metrics-slide-trigger" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          id="metrics-slide-bar"
+          class="bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/80 p-4 sm:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-6 transform translate-x-full opacity-0 transition-all duration-[2500ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+        >
+          <div class="w-44 sm:w-52 md:w-56 shrink-0 flex items-center justify-center">
+            <img
+              src="assets/images/container-truck.jpg"
+              alt="Xporus International Container Logistics"
+              class="w-full h-auto object-contain mix-blend-multiply"
+              loading="lazy"
+            />
+          </div>
+          <div id="metrics-grid" class="flex-1 w-full grid grid-cols-2 md:grid-cols-4 gap-4">
             <!-- Dynamically populated by main.js from XporusStore -->
           </div>
         </div>
@@ -388,7 +387,7 @@
     <!-- ======================================================================
          4. SERVICES SECTION (Strict 6 Core Services in Clean 3x2 Grid)
          ====================================================================== -->
-    <section id="services" class="py-16 lg:py-24 bg-slate-50/70 border-y border-slate-200/60">
+    <section id="services" class="py-8 lg:py-12 bg-slate-50/70 border-y border-slate-200/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
@@ -436,7 +435,7 @@
     <!-- ======================================================================
          5. PRODUCT CATEGORIES SECTION (Medoc Sourcing 3D Flip-Box Grid)
          ====================================================================== -->
-    <section id="products" class="py-16 lg:py-24 bg-white">
+    <section id="products" class="py-8 lg:py-12 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
@@ -471,7 +470,7 @@
     <!-- ======================================================================
          5B. OUR WORK & ON-GROUND QUALITY TESTING CAROUSEL SECTION
          ====================================================================== -->
-    <section id="our-work" class="py-16 lg:py-24 bg-[#091128] text-white border-t border-slate-800 relative overflow-hidden">
+    <section id="our-work" class="py-8 lg:py-12 bg-[#091128] text-white border-t border-slate-800 relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30">
@@ -517,7 +516,7 @@
     <!-- ======================================================================
          6. LEADERSHIP & MANAGEMENT TEAM SECTION (4 Co-Founders)
          ====================================================================== -->
-    <section id="team" class="py-16 lg:py-24 bg-slate-50/70 border-t border-slate-200/60">
+    <section id="team" class="py-8 lg:py-12 bg-slate-50/70 border-t border-slate-200/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
@@ -541,7 +540,7 @@
     <!-- ======================================================================
          7. CLIENT TESTIMONIALS SECTION (Luxury Carousel Slider)
          ====================================================================== -->
-    <section id="testimonials" class="py-16 lg:py-24 bg-blue-50/50 border-t border-blue-100/80">
+    <section id="testimonials" class="py-8 lg:py-12 bg-blue-50/50 border-t border-blue-100/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100/80 text-blue-800">
