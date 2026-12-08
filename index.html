@@ -302,17 +302,41 @@
       <div id="metrics-slide-trigger" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           id="metrics-slide-bar"
-          class="bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/80 p-4 sm:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-6 transform translate-x-full opacity-0 transition-all duration-[2500ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          class="bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/80 p-4 sm:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-6 opacity-0 transition-opacity duration-300 overflow-hidden"
         >
-          <div class="w-44 sm:w-52 md:w-56 shrink-0 flex items-center justify-center">
-            <img
-              src="assets/images/container-truck.jpg"
-              alt="Xporus International Container Logistics"
-              class="w-full h-auto object-contain mix-blend-multiply"
-              loading="lazy"
-            />
+          <div class="truck-stage w-44 sm:w-52 md:w-56 shrink-0 flex flex-col items-center justify-center">
+            <div class="truck-visual-wrap">
+              <img
+                src="assets/images/container-truck.jpg"
+                alt="Xporus International Container Logistics"
+                class="truck-img mix-blend-multiply"
+                loading="lazy"
+              />
+              <!-- 4 Spinning Alloy Wheel Hub Overlays -->
+              <span class="truck-wheel truck-wheel--1" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="7" stroke="#64748b" stroke-width="1.5"/><line x1="16" y1="3" x2="16" y2="29" stroke="#94a3b8" stroke-width="1.4"/><line x1="3" y1="16" x2="29" y2="16" stroke="#94a3b8" stroke-width="1.4"/><line x1="6.8" y1="6.8" x2="25.2" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/><line x1="25.2" y1="6.8" x2="6.8" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/></svg>
+              </span>
+              <span class="truck-wheel truck-wheel--2" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="7" stroke="#64748b" stroke-width="1.5"/><line x1="16" y1="3" x2="16" y2="29" stroke="#94a3b8" stroke-width="1.4"/><line x1="3" y1="16" x2="29" y2="16" stroke="#94a3b8" stroke-width="1.4"/><line x1="6.8" y1="6.8" x2="25.2" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/><line x1="25.2" y1="6.8" x2="6.8" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/></svg>
+              </span>
+              <span class="truck-wheel truck-wheel--3" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="7" stroke="#64748b" stroke-width="1.5"/><line x1="16" y1="3" x2="16" y2="29" stroke="#94a3b8" stroke-width="1.4"/><line x1="3" y1="16" x2="29" y2="16" stroke="#94a3b8" stroke-width="1.4"/><line x1="6.8" y1="6.8" x2="25.2" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/><line x1="25.2" y1="6.8" x2="6.8" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/></svg>
+              </span>
+              <span class="truck-wheel truck-wheel--4" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="7" stroke="#64748b" stroke-width="1.5"/><line x1="16" y1="3" x2="16" y2="29" stroke="#94a3b8" stroke-width="1.4"/><line x1="3" y1="16" x2="29" y2="16" stroke="#94a3b8" stroke-width="1.4"/><line x1="6.8" y1="6.8" x2="25.2" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/><line x1="25.2" y1="6.8" x2="6.8" y2="25.2" stroke="#cbd5e1" stroke-width="1.2"/></svg>
+              </span>
+              <!-- Rear Container Bay & Hinged Door -->
+              <div class="truck-cargo-bay" aria-hidden="true"></div>
+              <div class="truck-rear-door" aria-hidden="true"></div>
+            </div>
+            <div class="truck-speed-lines" aria-hidden="true">
+              <span class="truck-speed-line truck-speed-line--1"></span>
+              <span class="truck-speed-line truck-speed-line--2"></span>
+              <span class="truck-speed-line truck-speed-line--3"></span>
+            </div>
+            <div class="truck-shadow" aria-hidden="true"></div>
           </div>
-          <div id="metrics-grid" class="flex-1 w-full grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div id="metrics-grid" class="flex-1 w-full grid grid-cols-2 md:grid-cols-4 gap-4 overflow-hidden">
             <!-- Dynamically populated by main.js from XporusStore -->
           </div>
         </div>
@@ -433,42 +457,7 @@
     </section>
 
     <!-- ======================================================================
-         5. PRODUCT CATEGORIES SECTION (Medoc Sourcing 3D Flip-Box Grid)
-         ====================================================================== -->
-    <section id="products" class="py-8 lg:py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
-            EXPORT CATALOG
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-normal text-slate-900 font-heading uppercase tracking-tight">
-            PRODUCT <span class="heading-accent">CATEGORIES</span>
-          </h2>
-          <p class="text-slate-600 text-sm sm:text-base">
-            Curated export categories crafted to international specifications. Hover or tap on any card to flip and explore specialized subcategories.
-          </p>
-        </div>
-
-        <!-- Medoc Sourcing Style 3D Flip-Box Grid (Strictly 2 Rows = 8 Categories on Homepage) -->
-        <div id="categories-grid" data-default-filter="all" data-max-items="8" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Dynamically populated by main.js -->
-        </div>
-
-        <!-- View All Products Button Redirecting to Products Page -->
-        <div class="mt-10 text-center">
-          <a
-            href="products"
-            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5"
-          >
-            <span>Explore All Products</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5B. OUR WORK & ON-GROUND QUALITY TESTING CAROUSEL SECTION
+         5. OUR WORK & ON-GROUND QUALITY TESTING CAROUSEL SECTION
          ====================================================================== -->
     <section id="our-work" class="py-8 lg:py-12 bg-[#091128] text-white border-t border-slate-800 relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -509,6 +498,41 @@
           >
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5B. PRODUCT CATEGORIES SECTION (Medoc Sourcing 3D Flip-Box Grid)
+         ====================================================================== -->
+    <section id="products" class="py-8 lg:py-12 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
+            EXPORT CATALOG
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-normal text-slate-900 font-heading uppercase tracking-tight">
+            PRODUCT <span class="heading-accent">CATEGORIES</span>
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Curated export categories crafted to international specifications. Hover or tap on any card to flip and explore specialized subcategories.
+          </p>
+        </div>
+
+        <!-- Medoc Sourcing Style 3D Flip-Box Grid (Strictly 2 Rows = 8 Categories on Homepage) -->
+        <div id="categories-grid" data-default-filter="all" data-max-items="8" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dynamically populated by main.js -->
+        </div>
+
+        <!-- View All Products Button Redirecting to Products Page -->
+        <div class="mt-10 text-center">
+          <a
+            href="products"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5"
+          >
+            <span>Explore All Products</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </div>
       </div>
     </section>

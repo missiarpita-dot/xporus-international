@@ -270,10 +270,224 @@ p, li, dd, blockquote, input, textarea, select {
   animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Container Truck Drive-In, Spinning Wheels, Rear Door & Cargo Reveal */
+.truck-stage {
+  position: relative;
+  overflow: visible;
+  transform: translateX(260%);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease-out;
+}
+
+#metrics-slide-bar.is-driving .truck-stage,
+#metrics-slide-bar.is-parked .truck-stage {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.truck-visual-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1376 / 768;
+}
+
+.truck-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 85%;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.truck-stage:hover .truck-img {
+  transform: translateX(-3px) rotate(-0.8deg);
+}
+
+/* 4 Spinning Wheel Hub Overlays */
+.truck-wheel {
+  position: absolute;
+  z-index: 3;
+  width: 5.2%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0.92;
+}
+
+.truck-wheel svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.truck-wheel--1 { left: 17.44%; top: 71.29%; }
+.truck-wheel--2 { left: 41.93%; top: 71.29%; }
+.truck-wheel--3 { left: 73.44%; top: 71.29%; }
+.truck-wheel--4 { left: 82.45%; top: 71.29%; }
+
+@keyframes wheelSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+#metrics-slide-bar.is-driving .truck-wheel svg {
+  animation: wheelSpinCCW 0.4s linear infinite;
+}
+
+#metrics-slide-bar.is-parked .truck-wheel svg {
+  animation: none;
+}
+
+/* Rear Container Interior & 3D Hinged Door */
+.truck-cargo-bay {
+  position: absolute;
+  left: 88.5%;
+  top: 27.6%;
+  width: 4.8%;
+  height: 34.8%;
+  z-index: 3;
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 70%, #334155 100%);
+  border-radius: 2px;
+  opacity: 0;
+  transform-origin: right center;
+  transform: scaleX(0.2);
+  transition: opacity 0.35s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  box-shadow: inset 4px 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.truck-rear-door {
+  position: absolute;
+  left: 91.8%;
+  top: 27.1%;
+  width: 2.2%;
+  height: 35.8%;
+  z-index: 4;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+  border: 1px solid #1e3a8a;
+  border-radius: 2px;
+  transform-origin: bottom left;
+  transform: rotate(0deg);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+#metrics-slide-bar.is-door-open .truck-cargo-bay {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+#metrics-slide-bar.is-door-open .truck-rear-door {
+  opacity: 1;
+  transform: rotate(86deg);
+}
+
+.truck-shadow {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 10px;
+  margin: -6px auto 0;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0) 72%);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.truck-speed-lines {
+  position: absolute;
+  right: -14px;
+  top: 32%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.truck-speed-line {
+  display: block;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.5), rgba(37, 99, 235, 0));
+}
+
+.truck-speed-line--1 { width: 38px; }
+.truck-speed-line--2 { width: 26px; margin-left: 8px; }
+.truck-speed-line--3 { width: 32px; margin-left: 3px; }
+
+@keyframes truckDriveBounce {
+  0% { transform: translateY(0) rotate(-1.4deg); }
+  25% { transform: translateY(-2.5px) rotate(-0.9deg); }
+  50% { transform: translateY(0.5px) rotate(-1.6deg); }
+  75% { transform: translateY(-2px) rotate(-1.0deg); }
+  100% { transform: translateY(0) rotate(-1.2deg); }
+}
+
+@keyframes truckBrakeSettle {
+  0% { transform: translateY(0) rotate(-1.2deg); }
+  38% { transform: translateY(2px) rotate(-2.2deg); }
+  72% { transform: translateY(-1px) rotate(0.6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes truckShadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.7; }
+  50% { transform: scaleX(0.95); opacity: 0.52; }
+}
+
+@keyframes speedLinesStream {
+  0% { opacity: 0; transform: translateX(-6px) scaleX(0.7); }
+  25% { opacity: 0.95; transform: translateX(0) scaleX(1); }
+  80% { opacity: 0.65; transform: translateX(10px) scaleX(1.08); }
+  100% { opacity: 0; transform: translateX(18px) scaleX(0.6); }
+}
+
+#metrics-slide-bar.is-driving .truck-img {
+  animation: truckDriveBounce 0.75s ease-in-out infinite;
+}
+
+#metrics-slide-bar.is-driving .truck-shadow {
+  animation: truckShadowPulse 0.6s ease-in-out infinite;
+}
+
+#metrics-slide-bar.is-driving .truck-speed-lines {
+  animation: speedLinesStream 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#metrics-slide-bar.is-parked .truck-img {
+  animation: truckBrakeSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Metric items emerging from inside the truck's open rear door */
+.metric-item {
+  opacity: 0;
+  transform: translateX(-110px) scale(0.84);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#metrics-slide-bar.is-cargo-out .metric-item {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .truck-stage,
+  .metric-item {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

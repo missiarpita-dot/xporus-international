@@ -174,9 +174,9 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = cmsData.metrics
       .map(
         (m, idx) => `
-      <div class="px-6 py-4 text-center ${
+      <div class="metric-item px-6 py-4 text-center ${
         idx < cmsData.metrics.length - 1 ? 'md:border-r md:border-slate-200/80' : ''
-      }">
+      }" style="transition-delay: ${idx * 220}ms;">
         <div
           class="metric-counter text-3xl sm:text-4xl font-extrabold text-blue-600 font-heading tracking-tight tabular-nums mb-1"
           data-target="${escapeHtml(m.value)}"
@@ -200,10 +200,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function revealMetricsBar() {
       if (slideBar) {
-        slideBar.classList.remove('translate-x-full', 'opacity-0');
-        slideBar.classList.add('translate-x-0', 'opacity-100');
-      }
-      if (!metricsAnimated) {
+        slideBar.classList.remove('opacity-0');
+        slideBar.classList.add('opacity-100', 'is-driving');
+
+        // 1. Truck parks & wheels stop, rear door swings open downward
+        window.setTimeout(() => {
+          slideBar.classList.remove('is-driving');
+          slideBar.classList.add('is-parked', 'is-door-open');
+        }, 2400);
+
+        // 2. Metric numbers emerge from inside the open rear door & count up
+        window.setTimeout(() => {
+          slideBar.classList.add('is-cargo-out');
+          if (!metricsAnimated) {
+            metricsAnimated = true;
+            animateMetricCounters();
+          }
+        }, 3250);
+      } else if (!metricsAnimated) {
         metricsAnimated = true;
         animateMetricCounters();
       }
@@ -235,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!match) return;
       const targetNum = parseInt(match[1], 10);
       const suffix = match[2] || '';
-      const duration = 2200;
+      const duration = 2600;
       const startTime = performance.now();
 
       function tick(now) {
