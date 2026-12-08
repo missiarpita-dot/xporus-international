@@ -914,7 +914,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         { threshold: 0.05 }
       );
-      workObs.observe(track);
+      workObs.observe(grid);
     }
     startWorkTimer();
   }
