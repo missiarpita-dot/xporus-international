@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         (m, idx) => `
       <div class="metric-item px-6 py-4 text-center ${
         idx < cmsData.metrics.length - 1 ? 'md:border-r md:border-slate-200/80' : ''
-      }" style="transition-delay: ${idx * 220}ms;">
+      }" style="transition-delay: ${idx * 80}ms;">
         <div
           class="metric-counter text-3xl sm:text-4xl font-extrabold text-blue-600 font-heading tracking-tight tabular-nums mb-1"
           data-target="${escapeHtml(m.value)}"
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.setTimeout(() => {
           slideBar.classList.remove('is-driving');
           slideBar.classList.add('is-parked', 'is-door-open');
-        }, 2400);
+        }, 950);
 
         // 2. Metric numbers emerge from inside the open rear door & count up
         window.setTimeout(() => {
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
             metricsAnimated = true;
             animateMetricCounters();
           }
-        }, 3250);
+        }, 1200);
       } else if (!metricsAnimated) {
         metricsAnimated = true;
         animateMetricCounters();
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!match) return;
       const targetNum = parseInt(match[1], 10);
       const suffix = match[2] || '';
-      const duration = 2600;
+      const duration = 1100;
       const startTime = performance.now();
 
       function tick(now) {
@@ -879,7 +879,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (workCarouselTimer) clearInterval(workCarouselTimer);
-    workCarouselTimer = setInterval(stepNextRightToLeft, 2400);
+    let isWorkVisible = true;
+    const startWorkTimer = () => {
+      if (workCarouselTimer) clearInterval(workCarouselTimer);
+      workCarouselTimer = setInterval(() => {
+        if (isWorkVisible && !document.hidden) stepNextRightToLeft();
+      }, 2800);
+    };
+    if ('IntersectionObserver' in window) {
+      const workObs = new IntersectionObserver(
+        (entries) => {
+          isWorkVisible = entries[0] ? entries[0].isIntersecting : true;
+        },
+        { threshold: 0.05 }
+      );
+      workObs.observe(track);
+    }
+    startWorkTimer();
   }
 
   function initCategorySearchAndFilters() {
@@ -1402,16 +1418,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('header nav a[href^="#"]');
     const sections = ['home', 'about', 'services', 'products', 'team', 'testimonials', 'contact'];
 
-    window.addEventListener('scroll', () => {
+    let scrollRafPending = false;
+    const handleScroll = () => {
+      scrollRafPending = false;
       const y = window.scrollY;
       if (header) {
-        if (y > 16) header.classList.add('navbar-scrolled');
-        else header.classList.remove('navbar-scrolled');
+        header.classList.toggle('navbar-scrolled', y > 16);
       }
 
       if (backToTopBtn) {
-        if (y > 500) backToTopBtn.classList.remove('hidden');
-        else backToTopBtn.classList.add('hidden');
+        backToTopBtn.classList.toggle('hidden', y <= 500);
       }
 
       // Scroll-spy active link highlight
@@ -1424,13 +1440,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       navLinks.forEach((link) => {
         const href = link.getAttribute('href').replace('#', '');
-        if (href === currentSec) {
-          link.classList.add('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
-        } else {
-          link.classList.remove('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
-        }
+        const isActive = href === currentSec;
+        link.classList.toggle('text-blue-600', isActive);
+        link.classList.toggle('font-semibold', isActive);
+        link.classList.toggle('border-b-2', isActive);
+        link.classList.toggle('border-blue-600', isActive);
       });
-    });
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollRafPending) {
+          scrollRafPending = true;
+          requestAnimationFrame(handleScroll);
+        }
+      },
+      { passive: true }
+    );
 
     backToTopBtn?.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });

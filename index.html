@@ -35,10 +35,11 @@
   <meta name="twitter:description" content="Headquartered in Jodhpur, Rajasthan, India — connecting global buyers to 50+ audited factories for furniture, lighting, textiles, home décor, 3-stage QA &amp; door-to-door logistics." />
   <meta name="twitter:image" content="https://xporusinternational.com/assets/images/xporus_logo.webp" />
 
-  <!-- Google Fonts: Inter & Montserrat -->
+  <!-- Google Fonts: Inter & Montserrat (Non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -68,10 +69,10 @@
   </script>
 
   <!-- Custom Styles (3D Flip Cards, Glassmorphism, Micro-Interactions) -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208perf" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (Deferred) -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -310,7 +311,10 @@
                 src="assets/images/container-truck.jpg"
                 alt="Xporus International Container Logistics"
                 class="truck-img mix-blend-multiply"
+                width="480"
+                height="268"
                 loading="lazy"
+                decoding="async"
               />
               <!-- 4 Spinning Alloy Wheel Hub Overlays -->
               <span class="truck-wheel truck-wheel--1" aria-hidden="true">
@@ -920,7 +924,7 @@
   </div>
 
   <!-- Shared CMS Data Store & Frontend Controller -->
-  <script src="assets/js/store.js?v=20261203ff"></script>
-  <script src="assets/js/main.js?v=20261203ff"></script>
+  <script src="assets/js/store.js?v=20261208perf" defer></script>
+  <script src="assets/js/main.js?v=20261208perf" defer></script>
 </body>
 </html>
