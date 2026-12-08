@@ -198,7 +198,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const slideBar = document.getElementById('metrics-slide-bar');
     if (!trigger) return;
 
+    let barRevealed = false;
     function revealMetricsBar() {
+      if (barRevealed) return;
+      barRevealed = true;
+
       if (slideBar) {
         slideBar.classList.remove('opacity-0');
         slideBar.classList.add('opacity-100', 'is-driving');
@@ -223,23 +227,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (!('IntersectionObserver' in window)) {
-      revealMetricsBar();
-      return;
+    const checkTriggerInView = () => {
+      if (barRevealed) return true;
+      const rect = trigger.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        revealMetricsBar();
+        return true;
+      }
+      return false;
+    };
+
+    if (checkTriggerInView()) return;
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealMetricsBar();
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(trigger);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            revealMetricsBar();
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.35, rootMargin: '0px 0px -10% 0px' }
-    );
-    observer.observe(trigger);
+    // Fallback scroll check in case IntersectionObserver misses fast mobile scroll
+    const onScrollCheck = () => {
+      if (checkTriggerInView()) {
+        window.removeEventListener('scroll', onScrollCheck);
+      }
+    };
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
   }
 
   function animateMetricCounters() {
