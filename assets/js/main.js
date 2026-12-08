@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.setTimeout(() => {
           slideBar.classList.remove('is-driving');
           slideBar.classList.add('is-parked', 'is-door-open');
-        }, 950);
+        }, 1350);
 
         // 2. Metric numbers emerge from inside the open rear door & count up
         window.setTimeout(() => {
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
             metricsAnimated = true;
             animateMetricCounters();
           }
-        }, 1200);
+        }, 1600);
       } else if (!metricsAnimated) {
         metricsAnimated = true;
         animateMetricCounters();
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.35, rootMargin: '0px 0px -10% 0px' }
     );
     observer.observe(trigger);
   }

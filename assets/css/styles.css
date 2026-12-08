@@ -272,9 +272,9 @@ p, li, dd, blockquote, input, textarea, select {
 .truck-stage {
   position: relative;
   overflow: visible;
-  transform: translateX(260%);
+  transform: translateX(180%);
   opacity: 0;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out;
+  transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease-out;
 }
 
 #metrics-slide-bar.is-driving .truck-stage {
